@@ -2,7 +2,7 @@
 
 import Script from 'next/script';
 
-export function Analytics({ measurementId }: { measurementId?: string }) {
+export function Analytics({ measurementId = 'G-8FZ2EGNZ5E' }: { measurementId?: string }) {
 	if (!measurementId) return null;
 
 	return (
