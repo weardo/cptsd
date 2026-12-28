@@ -5,9 +5,25 @@ import { getToken } from 'next-auth/jwt';
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Serve robots.txt publicly (Disallow: /) so crawlers never index internal CMS auth pages
+  if (pathname === '/robots.txt') {
+    return new NextResponse('User-agent: *\nDisallow: /\n', {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'X-Robots-Tag': 'noindex, nofollow',
+      },
+    });
+  }
+
+  const withNoIndex = (res: NextResponse) => {
+    res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return res;
+  };
+
   // Allow access to login page and API auth routes
   if (pathname === '/login' || pathname.startsWith('/api/auth')) {
-    return NextResponse.next();
+    return withNoIndex(NextResponse.next());
   }
 
   // Allow access to static files and API init route
@@ -16,7 +32,7 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith('/api/init') ||
     pathname.match(/\.(svg|png|jpg|jpeg|gif|webp|ico)$/)
   ) {
-    return NextResponse.next();
+    return withNoIndex(NextResponse.next());
   }
 
   // Check for authentication token
@@ -26,7 +42,7 @@ export async function middleware(request: NextRequest) {
   if (!secret) {
     console.error('NEXTAUTH_SECRET is not set');
     // Allow access if secret is not set (development)
-    return NextResponse.next();
+    return withNoIndex(NextResponse.next());
   }
 
   try {
@@ -39,14 +55,14 @@ export async function middleware(request: NextRequest) {
     if (!token) {
       const loginUrl = new URL('/login', request.url);
       loginUrl.searchParams.set('callbackUrl', pathname);
-      return NextResponse.redirect(loginUrl);
+      return withNoIndex(NextResponse.redirect(loginUrl));
     }
 
-    return NextResponse.next();
+    return withNoIndex(NextResponse.next());
   } catch (error) {
     console.error('Middleware error:', error);
     // On error, allow access (fallback for development)
-    return NextResponse.next();
+    return withNoIndex(NextResponse.next());
   }
 }
 
