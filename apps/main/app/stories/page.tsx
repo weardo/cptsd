@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getApprovedStories } from '@/lib/dataActions';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export default async function StoriesPage() {
   const stories = await getApprovedStories();

@@ -15,7 +15,12 @@ const LLMS_TXT = `# CPTSD.in
 - [Interactive Grounding Tool](https://cptsd.in/grounding): Free, private, browser-only Emotional Flashback Steps, 5-4-3-2-1 sensory grounding, and 4-4-6 calming breath exercise.
 - [Mental Health Professionals Directory](https://cptsd.in/mental-health-professionals): Community directory of opt-in trauma-informed therapists, counsellors, psychologists, psychiatrists, and collectives serving India.
 - [List Your Practice (Free)](https://cptsd.in/mental-health-professionals/submit): Free voluntary listing submission for trauma-informed mental health professionals in India.
-- [Learn About CPTSD](https://cptsd.in/learn): Psychoeducational articles covering ICD-11 CPTSD, Indian family dynamics, emotional flashbacks, and recovery.
+- [Learn About CPTSD](https://cptsd.in/learn): Visual psychoeducation library and articles covering ICD-11 CPTSD, Indian family dynamics, emotional flashbacks, and recovery.
+- [Visual Guide: The Complete CPTSD Journey Map](https://cptsd.in/learn/guides/the-cptsd-journey): At-a-glance 5-stage illustration from early unsafety and survival adaptations to paced therapy and ongoing non-linear healing.
+- [Visual Guide: PTSD vs. Complex PTSD (WHO ICD-11 6B41)](https://cptsd.in/learn/guides/ptsd-vs-cptsd-icd11): Diagram-led breakdown of the 6 ICD-11 symptom clusters (3 core PTSD + 3 DSO) in an Indian context.
+- [Visual Guide: Anatomy of an Emotional Flashback](https://cptsd.in/learn/guides/emotional-flashbacks-loop): Diagram of the 4-stage emotional flashback cycle and grounded interrupt steps.
+- [Visual Guide: 3 Phases of Trauma Recovery (Judith Herman)](https://cptsd.in/learn/guides/three-phases-of-trauma-recovery): Non-linear diagram of Safety & Stabilization, Processing, and Reconnection.
+- [Visual Guide: Window of Tolerance & 4F Responses in India](https://cptsd.in/learn/guides/nervous-system-and-4f-responses): Dan Siegel's Window of Tolerance mapped with Fight, Flight, Freeze, and Fawn patterns.
 - [Living With CPTSD](https://cptsd.in/live): Practical guidance on boundaries, people-pleasing, work burnout, and everyday triggers.
 - [Community Stories](https://cptsd.in/stories): Anonymous lived-experience stories from people navigating complex trauma.
 

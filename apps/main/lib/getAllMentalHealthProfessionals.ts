@@ -1,5 +1,6 @@
 import connectDB from './mongodb';
 import { MentalHealthProfessional, ProfessionalType, ModeOfDelivery, Specialization } from '@cptsd/db';
+import { cachedQuery } from './serverCache';
 
 export interface MentalHealthProfessionalDoc {
 	_id: string;
@@ -72,58 +73,61 @@ export async function getAllMentalHealthProfessionals(filters?: {
 	verified?: boolean;
 	limit?: number;
 }): Promise<MentalHealthProfessionalDoc[]> {
-	try {
-		await connectDB();
-		const query: Record<string, unknown> = { status: 'ACTIVE' };
-		if (filters?.featured !== undefined) query.featured = filters.featured;
-		if (filters?.verified !== undefined) query.verified = filters.verified;
-		let cursor = MentalHealthProfessional.find(query)
-			.sort({ featured: -1, verified: -1, name: 1 });
-		if (filters?.limit) cursor = cursor.limit(filters.limit);
-		const docs = await cursor.lean();
-		return docs.map((d: any) => ({
-			_id: d._id.toString(),
-			type: d.type,
-			name: d.name,
-			designation: d.designation,
-			designationOther: d.designationOther,
-			profilePicture: d.profilePicture,
-			about: d.about,
-			location: d.location || {},
-			qualification: d.qualification,
-			contact: d.contact || {},
-			modeOfDelivery: d.modeOfDelivery,
-			specializations: d.specializations || [],
-			specializationOther: d.specializationOther || [],
-			languages: d.languages || [],
-			experienceYears: d.experienceYears,
-			ageGroups: d.ageGroups || [],
-			sessionDuration: d.sessionDuration,
-			sessionFee: d.sessionFee,
-			insuranceAccepted: d.insuranceAccepted,
-			insuranceProviders: d.insuranceProviders || [],
-			availability: d.availability,
-			organizationInfo: d.organizationInfo,
-			featured: Boolean(d.featured),
-			verified: Boolean(d.verified),
-			slug: d.slug,
-			metaDescription: d.metaDescription,
-			tags: d.tags || [],
-			createdAt: d.createdAt?.toISOString?.() ?? '',
-			updatedAt: d.updatedAt?.toISOString?.() ?? '',
-		}));
-	} catch (error) {
-		if (
-			error instanceof Error &&
-			(error.message.includes('MONGODB_URI is not set') ||
-				error.message.includes('buffering timed out'))
-		) {
-			console.warn('⚠️  MongoDB not available. Returning empty professionals list.');
+	const cacheKey = `pros:${filters?.featured ?? 'any'}:${filters?.verified ?? 'any'}:${filters?.limit ?? 'all'}`;
+	return cachedQuery(cacheKey, 120_000, async () => {
+		try {
+			await connectDB();
+			const query: Record<string, unknown> = { status: 'ACTIVE' };
+			if (filters?.featured !== undefined) query.featured = filters.featured;
+			if (filters?.verified !== undefined) query.verified = filters.verified;
+			let cursor = MentalHealthProfessional.find(query)
+				.sort({ featured: -1, verified: -1, name: 1 });
+			if (filters?.limit) cursor = cursor.limit(filters.limit);
+			const docs = await cursor.lean();
+			return docs.map((d: any) => ({
+				_id: d._id.toString(),
+				type: d.type,
+				name: d.name,
+				designation: d.designation,
+				designationOther: d.designationOther,
+				profilePicture: d.profilePicture,
+				about: d.about,
+				location: d.location || {},
+				qualification: d.qualification,
+				contact: d.contact || {},
+				modeOfDelivery: d.modeOfDelivery,
+				specializations: d.specializations || [],
+				specializationOther: d.specializationOther || [],
+				languages: d.languages || [],
+				experienceYears: d.experienceYears,
+				ageGroups: d.ageGroups || [],
+				sessionDuration: d.sessionDuration,
+				sessionFee: d.sessionFee,
+				insuranceAccepted: d.insuranceAccepted,
+				insuranceProviders: d.insuranceProviders || [],
+				availability: d.availability,
+				organizationInfo: d.organizationInfo,
+				featured: Boolean(d.featured),
+				verified: Boolean(d.verified),
+				slug: d.slug,
+				metaDescription: d.metaDescription,
+				tags: d.tags || [],
+				createdAt: d.createdAt?.toISOString?.() ?? '',
+				updatedAt: d.updatedAt?.toISOString?.() ?? '',
+			}));
+		} catch (error) {
+			if (
+				error instanceof Error &&
+				(error.message.includes('MONGODB_URI is not set') ||
+					error.message.includes('buffering timed out'))
+			) {
+				console.warn('⚠️  MongoDB not available. Returning empty professionals list.');
+				return [];
+			}
+			console.error('Error fetching mental health professionals:', error);
 			return [];
 		}
-		console.error('Error fetching mental health professionals:', error);
-		return [];
-	}
+	});
 }
 
 export async function getMentalHealthProfessionalBySlug(slug: string): Promise<MentalHealthProfessionalDoc | null> {

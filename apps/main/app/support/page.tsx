@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { getAllResources } from '@/lib/dataActions';
 import { ResourceType } from '@cptsd/db';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export default async function SupportPage() {
   const resources = await getAllResources();

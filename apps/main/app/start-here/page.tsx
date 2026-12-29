@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CptsdJourneyDiagram } from '@/components/VisualDiagrams';
 
 const roadmapSteps = [
   {
@@ -42,9 +43,25 @@ export default function StartHerePage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <h1 className="text-4xl font-bold text-on-surface mb-4">Start Here</h1>
-      <p className="text-xl text-on-surface-variant mb-12 leading-relaxed">
+      <p className="text-xl text-on-surface-variant mb-10 leading-relaxed">
         Not sure where to begin? This page is your guided entry point into understanding CPTSD and finding support.
       </p>
+
+      {/* Complete CPTSD Journey Visual Illustration */}
+      <section className="mb-14 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <h2 className="text-2xl font-bold text-on-surface">
+            The Complex PTSD journey at a glance
+          </h2>
+          <Link
+            href="/learn/guides/the-cptsd-journey"
+            className="text-sm font-medium text-primary hover:text-primary-container"
+          >
+            Read the full visual guide →
+          </Link>
+        </div>
+        <CptsdJourneyDiagram />
+      </section>
 
       {/* ── Roadmap ── */}
       <section className="mb-16">

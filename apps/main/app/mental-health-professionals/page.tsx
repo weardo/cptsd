@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getAllMentalHealthProfessionals } from '@/lib/getAllMentalHealthProfessionals';
 import MentalHealthProfessionalsBrowser from './mental-health-professionals-browser';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export const metadata: Metadata = {
 	title: 'Mental Health Professionals Directory (India)',

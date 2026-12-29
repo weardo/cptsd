@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getPublishedBlogs } from '@/lib/dataActions';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export default async function LivePage() {
   const numbArticles = await getPublishedBlogs({ limit: 3, tags: ['numbness', 'sensitivity', 'emotional-regulation'] });

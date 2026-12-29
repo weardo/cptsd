@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getAllResources } from '@/lib/getAllResources';
 import ResourcesBrowser from './resources-browser';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export const metadata: Metadata = {
 	title: 'CPTSD & Mental Health Resources Library (India)',

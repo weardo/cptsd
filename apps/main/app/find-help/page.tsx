@@ -10,7 +10,7 @@ import TherapyGuideSection from './TherapyGuideSection';
 import GuidanceSection from './GuidanceSection';
 import DirectoriesSection from './DirectoriesSection';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'Find Help',

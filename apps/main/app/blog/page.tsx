@@ -5,8 +5,7 @@ import { Suspense } from 'react';
 import BlogCard from '@/components/BlogCard';
 import BlogSearchTracker from './blog-search-tracker';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'Blog',

@@ -5,7 +5,7 @@ import FeaturedCard from './featured/featured-card';
 import HeroSanctuaryVisual from '@/components/HeroSanctuaryVisual';
 import TraumaVisualSection from '@/components/TraumaVisualSection';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 const HOME_FAQS = [
   {

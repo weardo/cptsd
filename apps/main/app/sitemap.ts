@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import connectDB from '@/lib/mongodb';
+import { VISUAL_GUIDES } from '@/lib/visualGuides';
 import {
   Article,
   ArticleStatus,
@@ -23,6 +24,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/mental-health-professionals/submit`, lastModified: currentDate, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${baseUrl}/grounding`, lastModified: currentDate, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/learn`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.9 },
+    ...VISUAL_GUIDES.map((g) => ({
+      url: `${baseUrl}/learn/guides/${g.slug}`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
     { url: `${baseUrl}/blog`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${baseUrl}/featured`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/stories`, lastModified: currentDate, changeFrequency: 'daily', priority: 0.8 },
