@@ -26,10 +26,11 @@ export async function middleware(request: NextRequest) {
     return withNoIndex(NextResponse.next());
   }
 
-  // Allow access to static files and API init route
+  // Allow access to static files, API init route, and public read/submit endpoints for cptsd.in
   if (
     pathname.startsWith('/_next/') ||
     pathname.startsWith('/api/init') ||
+    pathname.startsWith('/api/public/') ||
     pathname.match(/\.(svg|png|jpg|jpeg|gif|webp|ico)$/)
   ) {
     return withNoIndex(NextResponse.next());
