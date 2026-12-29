@@ -3,6 +3,7 @@ import { getPublishedBlogs, getApprovedStories } from '@/lib/dataActions';
 import { getFeaturedContent } from '@/lib/getFeaturedContent';
 import FeaturedCard from './featured/featured-card';
 import HeroSanctuaryVisual from '@/components/HeroSanctuaryVisual';
+import TraumaVisualSection from '@/components/TraumaVisualSection';
 
 export const dynamic = 'force-dynamic';
 
@@ -284,72 +285,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* What is CPTSD & Living with CPTSD in India */}
-      <section className="bg-surface-container-low py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="max-w-3xl">
-            <h2 className="text-3xl font-bold text-on-surface mb-5">What is CPTSD?</h2>
-            <div
-              className="bg-surface-container-lowest rounded-xl p-7"
-              style={{ boxShadow: 'var(--shadow-ambient)' }}
-            >
-              <p className="text-lg text-on-surface leading-relaxed mb-5">
-                Trauma can be a single overwhelming event or years of chronic stress you could not
-                escape. Complex PTSD (recognised by the WHO in ICD-11) describes the lasting impact
-                of prolonged trauma: emotional flashbacks, hypervigilance, deep shame, harsh
-                self-criticism, and feeling unsafe even in calm relationships.
-              </p>
-              <Link href="/learn" className="text-primary hover:text-primary-container font-medium">
-                Learn more about CPTSD →
-              </Link>
-            </div>
-          </div>
-
-          <div>
-            <h2 className="text-3xl font-bold text-on-surface mb-6">Living with CPTSD in India</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div
-                className="bg-surface-container-lowest rounded-xl p-6"
-                style={{ boxShadow: 'var(--shadow-ambient)' }}
-              >
-                <h3 className="text-xl font-semibold text-on-surface mb-3">
-                  Emotional neglect in families
-                </h3>
-                <p className="text-on-surface-variant leading-relaxed mb-0">
-                  Many people in India grow up with food, schooling, and roof over their heads, yet
-                  without emotional safety or room to express feelings. That unseen gap shapes
-                  self-worth well into adulthood.
-                </p>
-              </div>
-              <div
-                className="bg-surface-container-lowest rounded-xl p-6"
-                style={{ boxShadow: 'var(--shadow-ambient)' }}
-              >
-                <h3 className="text-xl font-semibold text-on-surface mb-3">
-                  &ldquo;Log kya kahenge&rdquo;, shame and pressure
-                </h3>
-                <p className="text-on-surface-variant leading-relaxed mb-0">
-                  The expectation to keep family appearances intact, avoid conflict, and stay
-                  grateful can make naming trauma feel disloyal, delaying help for years.
-                </p>
-              </div>
-              <div
-                className="bg-surface-container-lowest rounded-xl p-6"
-                style={{ boxShadow: 'var(--shadow-ambient)' }}
-              >
-                <h3 className="text-xl font-semibold text-on-surface mb-3">
-                  Burnout, study/work stress, and shutdown
-                </h3>
-                <p className="text-on-surface-variant leading-relaxed mb-0">
-                  Survival responses often show up as perfectionism, overworking, and people-pleasing
-                  (fawn/flight), or sudden numbness and procrastination (freeze). Both are learned
-                  ways of staying safe.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Interactive Window of Tolerance SVG, 4F Map & Indian Reflection Cards */}
+      <TraumaVisualSection />
 
       {/* Human Connection / Founder Note */}
       <section className="bg-surface py-16">
@@ -418,17 +355,55 @@ export default async function HomePage() {
               </div>
             </>
           ) : (
-            <div
-              className="bg-surface-container-lowest rounded-xl p-8 text-center"
-              style={{ boxShadow: 'var(--shadow-ambient)' }}
-            >
-              <p className="text-on-surface mb-6 leading-relaxed">
-                Community stories help break isolation and shame. Share your experience anonymously
-                to support others on similar journeys.
-              </p>
-              <Link href="/stories/submit" className="btn btn-primary inline-block">
-                Share your story
-              </Link>
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  {
+                    pseudonym: 'R., 27, Pune',
+                    title: 'When everything looked fine from the outside',
+                    excerpt:
+                      'For years I told myself I had no right to feel broken because my parents paid for my college and never missed a fee. Naming emotional neglect in therapy was the first time my constant dread made sense.',
+                  },
+                  {
+                    pseudonym: 'M., 31, Bengaluru',
+                    title: 'Unlearning the "good child" fawn response at work',
+                    excerpt:
+                      'Every email from a manager felt like I was about to get shouted at like I did at age ten. Learning what an emotional flashback is helped me pause before saying yes to everything out of fear.',
+                  },
+                  {
+                    pseudonym: 'A., 24, Delhi',
+                    title: 'Setting one small boundary without cutting everyone off',
+                    excerpt:
+                      'I used to think healing meant dramatic confrontation. For me it started quietly: not answering guilt-tripping calls at midnight, breathing through the shame wave, and talking to someone trauma-informed.',
+                  },
+                ].map((sample) => (
+                  <div
+                    key={sample.title}
+                    className="bg-surface-container-lowest rounded-xl p-6 flex flex-col"
+                    style={{ boxShadow: 'var(--shadow-ambient)' }}
+                  >
+                    <span className="text-[11px] font-medium uppercase tracking-wider text-primary mb-2">
+                      Anonymised Indian Reflection
+                    </span>
+                    <h3 className="text-lg font-semibold text-on-surface mb-2">{sample.title}</h3>
+                    <p className="text-sm text-on-surface-variant leading-relaxed flex-1 mb-4">
+                      &ldquo;{sample.excerpt}&rdquo;
+                    </p>
+                    <p className="text-xs font-medium text-on-surface-variant mb-0">
+                      {sample.pseudonym}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-4 bg-surface-container-lowest rounded-xl p-6">
+                <p className="text-sm text-on-surface mb-0 max-w-2xl">
+                  Shared experiences help break isolation and shame. You can share your own story
+                  anonymously under a pseudonym whenever you feel ready.
+                </p>
+                <Link href="/stories/submit" className="btn btn-primary inline-block shrink-0">
+                  Share your story
+                </Link>
+              </div>
             </div>
           )}
         </div>

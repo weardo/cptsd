@@ -38,6 +38,14 @@ export default async function MentalHealthProfessionalsPage() {
 		)
 	).sort((a, b) => a.localeCompare(b));
 
+	const allLanguages = Array.from(
+		new Set(
+			professionals.flatMap((p) =>
+				Array.isArray(p.languages) ? p.languages.filter((l): l is string => typeof l === 'string' && l.length > 0) : []
+			)
+		)
+	).sort((a, b) => a.localeCompare(b));
+
 	return (
 		<main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
 			<section className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
@@ -84,12 +92,32 @@ export default async function MentalHealthProfessionalsPage() {
 				</div>
 			</section>
 
+			<section className="bg-surface-container-low rounded-xl p-5 sm:p-6">
+				<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+					<h2 className="text-base font-semibold text-on-surface">
+						3 questions to ask in a 15-minute intro call
+					</h2>
+					<Link
+						href="/find-help#choosing-a-therapist"
+						className="text-xs font-medium text-primary hover:text-primary-container"
+					>
+						Full 8-question checklist &amp; RCI guide →
+					</Link>
+				</div>
+				<ol className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-on-surface-variant list-decimal pl-4">
+					<li>Have you worked with Complex PTSD, childhood emotional neglect, or relational trauma before?</li>
+					<li>Which trauma-informed approaches do you use (e.g. EMDR, IFS, Somatic, or trauma-informed DBT/CBT)?</li>
+					<li>What are your credentials (e.g. RCI CRR or Masters degree), session fees, and sliding-scale options?</li>
+				</ol>
+			</section>
+
 			<section>
 				<MentalHealthProfessionalsBrowser
 					initialProfessionals={professionals}
 					allSpecializations={allSpecializations}
 					allCities={allCities}
 					allStates={allStates}
+					allLanguages={allLanguages}
 				/>
 			</section>
 		</main>

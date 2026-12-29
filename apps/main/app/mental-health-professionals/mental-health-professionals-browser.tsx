@@ -11,6 +11,7 @@ type Props = {
 	allSpecializations: string[];
 	allCities: string[];
 	allStates: string[];
+	allLanguages?: string[];
 };
 
 const TYPE_LABELS: Record<string, string> = {
@@ -41,6 +42,7 @@ export default function MentalHealthProfessionalsBrowser({
 	allSpecializations,
 	allCities,
 	allStates,
+	allLanguages = [],
 }: Props) {
 	const [query, setQuery] = useState('');
 	const [selectedTab, setSelectedTab] = useState<string>('ALL');
@@ -49,6 +51,8 @@ export default function MentalHealthProfessionalsBrowser({
 	const [selectedState, setSelectedState] = useState<string | null>(null);
 	const [selectedMode, setSelectedMode] = useState<string | null>(null);
 	const [selectedSpecialization, setSelectedSpecialization] = useState<string | null>(null);
+	const [selectedLanguage, setSelectedLanguage] = useState<string | null>(null);
+	const [selectedFeeTier, setSelectedFeeTier] = useState<string | null>(null);
 
 	const filtered = useMemo(() => {
 		const q = normalize(query.trim());
@@ -60,6 +64,16 @@ export default function MentalHealthProfessionalsBrowser({
 			if (selectedState && p.location?.state !== selectedState) return false;
 			if (selectedMode && p.modeOfDelivery !== selectedMode) return false;
 			if (selectedSpecialization && !p.specializations.includes(selectedSpecialization as any)) return false;
+			if (selectedLanguage && !(p.languages || []).includes(selectedLanguage)) return false;
+			if (selectedFeeTier) {
+				const amt = p.sessionFee?.amount;
+				const notes = (p.sessionFee?.notes || '').toLowerCase();
+				const hasSliding = notes.includes('sliding') || notes.includes('pro bono') || amt === 0 || (p.tags || []).includes('sliding-scale');
+				if (selectedFeeTier === 'SLIDING' && !hasSliding) return false;
+				if (selectedFeeTier === 'UNDER_1000' && (amt === undefined || amt > 1000)) return false;
+				if (selectedFeeTier === '1000_2000' && (amt === undefined || amt < 1000 || amt > 2000)) return false;
+				if (selectedFeeTier === 'OVER_2000' && (amt === undefined || amt <= 2000)) return false;
+			}
 			if (q.length > 0) {
 				const hay =
 					(p.name || '') +
@@ -88,6 +102,8 @@ export default function MentalHealthProfessionalsBrowser({
 		selectedState,
 		selectedMode,
 		selectedSpecialization,
+		selectedLanguage,
+		selectedFeeTier,
 	]);
 
 	useEffect(() => {
@@ -147,7 +163,7 @@ export default function MentalHealthProfessionalsBrowser({
 					</div>
 				</div>
 
-				<div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
+				<div className="mt-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
 					<select
 						value={selectedCity || ''}
 						onChange={(e) => setSelectedCity(e.target.value || null)}
@@ -188,12 +204,35 @@ export default function MentalHealthProfessionalsBrowser({
 						onChange={(e) => setSelectedSpecialization(e.target.value || null)}
 						className={selectClass}
 					>
-						<option value="">All Specializations</option>
+						<option value="">All Modalities</option>
 						{allSpecializations.map((spec) => (
 							<option key={spec} value={spec}>
 								{spec.replace(/_/g, ' ')}
 							</option>
 						))}
+					</select>
+
+					<select
+						value={selectedLanguage || ''}
+						onChange={(e) => setSelectedLanguage(e.target.value || null)}
+						className={selectClass}
+					>
+						<option value="">All Languages</option>
+						{allLanguages.map((lang) => (
+							<option key={lang} value={lang}>{lang}</option>
+						))}
+					</select>
+
+					<select
+						value={selectedFeeTier || ''}
+						onChange={(e) => setSelectedFeeTier(e.target.value || null)}
+						className={selectClass}
+					>
+						<option value="">All Fee Ranges</option>
+						<option value="SLIDING">Free / Sliding-Scale</option>
+						<option value="UNDER_1000">Under ₹1,000</option>
+						<option value="1000_2000">₹1,000 – ₹2,000</option>
+						<option value="OVER_2000">Above ₹2,000</option>
 					</select>
 				</div>
 			</div>
@@ -271,11 +310,28 @@ function ProfessionalCard({ professional }: { professional: MentalHealthProfessi
 							{professional.designationOther && ` - ${professional.designationOther}`}
 						</p>
 					)}
-					{professional.verified && (
-						<span className="inline-flex items-center text-xs text-on-secondary-container mt-1">
-							✓ Verified
-						</span>
-					)}
+					<div className="flex flex-wrap gap-1.5 mt-1.5">
+						{professional.verified ? (
+							<span className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium bg-secondary-container text-on-secondary-container">
+								✓ Community Checked
+							</span>
+						) : (
+							<span className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium bg-surface-container-low text-on-surface-variant">
+								Self-Submitted
+							</span>
+						)}
+						{professional.qualification?.licenseNumber && (
+							<span className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium bg-surface-container-high text-primary">
+								RCI / Reg. Listed
+							</span>
+						)}
+						{((professional.sessionFee?.notes || '').toLowerCase().includes('sliding') ||
+							professional.sessionFee?.amount === 0) && (
+							<span className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium bg-secondary-container/70 text-on-secondary-container">
+								Sliding Scale
+							</span>
+						)}
+					</div>
 				</div>
 			</div>
 

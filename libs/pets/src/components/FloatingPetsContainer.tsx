@@ -29,7 +29,7 @@ export default function FloatingPetsContainer({
   const [isMobile, setIsMobile] = useState(false);
   const [mobileEnabled, setMobileEnabled] = useState(false);
   const [interactionCount, setInteractionCount] = useState(0);
-  const [isCleared, setIsCleared] = useState(false);
+  const [isCleared, setIsCleared] = useState(true);
   const [isFocused, setIsFocused] = useState(false);
   const [userActivity, setUserActivity] = useState(0);
   const lastInteractionTime = useRef(Date.now());
@@ -44,8 +44,8 @@ export default function FloatingPetsContainer({
       if (stored) {
         const data = JSON.parse(stored);
         setInteractionCount(data.count || 0);
-        setIsCleared(data.cleared || false);
-        setMobileEnabled(data.mobileEnabled || false);
+        setIsCleared(data.cleared === undefined ? true : Boolean(data.cleared));
+        setMobileEnabled(Boolean(data.mobileEnabled));
       }
     } catch (e) {
       // Ignore errors
@@ -322,19 +322,20 @@ export default function FloatingPetsContainer({
 
   if (!mounted) return null;
 
-  // Show restore button if cleared or if on mobile and not enabled
+  // Pets are disabled by default; show a subtle opt-in pill on desktop
   if (isCleared || (isMobile && !mobileEnabled)) {
     return (
-      <div 
-        className="pet-control-container fixed bottom-4 right-4 z-[100] pointer-events-auto"
-        style={{ position: 'fixed', bottom: '1rem', right: '1rem', zIndex: 100 }}
+      <div
+        className="pet-control-container hidden sm:block fixed bottom-4 right-4 z-[80] pointer-events-auto"
+        style={{ position: 'fixed', bottom: '1rem', right: '1rem', zIndex: 80 }}
       >
         <button
+          type="button"
           onClick={handleRestorePets}
-          className="btn btn-secondary text-sm px-4 py-2 shadow-lg"
-          title="Restore pets"
+          className="rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-on-surface-variant hover:text-primary text-xs font-medium px-3 py-1.5 shadow-sm border border-outline-variant/40 cursor-pointer"
+          title="Enable calming floating pets"
         >
-          🐾 Restore Pets
+          🐾 Calm pets
         </button>
       </div>
     );
