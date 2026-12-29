@@ -50,19 +50,19 @@ function renderMarkdown(md) {
     .map((block) => {
       const b = block.trim();
       if (!b) return '';
-      if (b.startsWith('### ')) return `<h3 class="text-xl font-bold text-[#121c2a] mt-6 mb-2">${inlineMd(b.slice(4))}</h3>`;
-      if (b.startsWith('## ')) return `<h2 class="text-2xl font-bold text-[#121c2a] mt-8 mb-3">${inlineMd(b.slice(3))}</h2>`;
-      if (b.startsWith('# ')) return `<h2 class="text-2xl font-bold text-[#121c2a] mt-8 mb-3">${inlineMd(b.slice(2))}</h2>`;
+      if (b.startsWith('### ')) return `<h3 class="text-xl font-bold text-[#231f28] mt-6 mb-2">${inlineMd(b.slice(4))}</h3>`;
+      if (b.startsWith('## ')) return `<h2 class="text-2xl font-bold text-[#231f28] mt-8 mb-3">${inlineMd(b.slice(3))}</h2>`;
+      if (b.startsWith('# ')) return `<h2 class="text-2xl font-bold text-[#231f28] mt-8 mb-3">${inlineMd(b.slice(2))}</h2>`;
       const lines = b.split('\n');
       if (lines.every((l) => /^[\*\-]\s+/.test(l.trim()))) {
         const items = lines.map((l) => `<li class="leading-relaxed">${inlineMd(l.trim().replace(/^[\*\-]\s+/, ''))}</li>`).join('');
-        return `<ul class="list-disc pl-6 space-y-2 my-4 text-[#121c2a]">${items}</ul>`;
+        return `<ul class="list-disc pl-6 space-y-2 my-4 text-[#231f28]">${items}</ul>`;
       }
       if (lines.every((l) => /^&gt;\s?/.test(l.trim()))) {
         const q = lines.map((l) => inlineMd(l.trim().replace(/^&gt;\s?/, ''))).join('<br/>');
-        return `<blockquote class="bg-[#eff3ff] border-l-4 border-[#630ed4] p-4 rounded-xl my-4 text-[#121c2a]">${q}</blockquote>`;
+        return `<blockquote class="bg-[#f3efe9] border-l-4 border-[#56427d] p-4 rounded-xl my-4 text-[#231f28]">${q}</blockquote>`;
       }
-      return `<p class="text-[#121c2a] leading-relaxed my-4">${lines.map(inlineMd).join('<br/>')}</p>`;
+      return `<p class="text-[#231f28] leading-relaxed my-4">${lines.map(inlineMd).join('<br/>')}</p>`;
     })
     .join('\n');
 }
@@ -71,7 +71,7 @@ function inlineMd(s) {
   return s
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-[#630ed4] underline">$1</a>');
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-[#56427d] underline">$1</a>');
 }
 
 function renderShell({ title, description, canonicalPath, bodyHtml }) {
@@ -84,42 +84,42 @@ function renderShell({ title, description, canonicalPath, bodyHtml }) {
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${esc(description)}" />
   <link rel="canonical" href="https://cptsd.in${esc(canonicalPath)}" />
-  <meta name="theme-color" content="#630ed4" />
+  <meta name="theme-color" content="#56427d" />
   <link rel="icon" type="image/svg+xml" href="/logo-final.svg" />
   <style>
-    body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:#f9f9ff;color:#121c2a;line-height:1.65;}
+    body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:#faf8f5;color:#231f28;line-height:1.65;}
     h1,h2,h3{font-family:'Noto Serif',Georgia,serif;letter-spacing:-0.02em;line-height:1.25;}
-    a{color:#630ed4;text-decoration:none;}
+    a{color:#56427d;text-decoration:none;}
     a:hover{text-decoration:underline;}
     .wrap{max-width:52rem;margin:0 auto;padding:2.5rem 1.25rem;}
-    .card{background:#fff;border-radius:1rem;padding:2rem;box-shadow:0 12px 32px rgba(18,28,42,0.06);}
+    .card{background:#fff;border-radius:1rem;padding:2rem;box-shadow:0 12px 32px rgba(45,36,56,0.06);}
     .btn{display:inline-flex;align-items:center;padding:0.65rem 1.25rem;border-radius:0.75rem;font-weight:600;font-size:0.875rem;text-decoration:none;}
-    .btn-primary{background:linear-gradient(135deg,#630ed4,#7c3aed);color:#fff;}
-    .btn-secondary{background:#eff3ff;color:#121c2a;}
-    .pill{display:inline-block;padding:0.25rem 0.7rem;border-radius:9999px;font-size:0.75rem;font-weight:600;background:#d6f5e6;color:#0f5c43;}
+    .btn-primary{background:linear-gradient(135deg,#56427d,#6e5896);color:#fff;}
+    .btn-secondary{background:#f3efe9;color:#231f28;}
+    .pill{display:inline-block;padding:0.25rem 0.7rem;border-radius:9999px;font-size:0.75rem;font-weight:600;background:#dfeee6;color:#1b5242;}
   </style>
 </head>
 <body>
-  <div style="background:#dee9fd;text-align:center;padding:0.5rem 1rem;font-size:0.82rem;">
+  <div style="background:#eae3d8;text-align:center;padding:0.5rem 1rem;font-size:0.82rem;">
     <strong>In crisis or feeling unsafe right now?</strong> Call <strong>Tele-MANAS (14416)</strong> or see <a href="/find-help#helplines" style="font-weight:600;text-decoration:underline;">Indian helplines on Find Help</a>.
   </div>
-  <header style="background:rgba(249,249,255,0.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(204,195,216,0.3);position:sticky;top:0;z-index:20;">
+  <header style="background:rgba(250,248,245,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(214,207,196,0.4);position:sticky;top:0;z-index:20;">
     <nav style="max-width:80rem;margin:0 auto;padding:0 1.25rem;height:4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
-      <a href="/" style="display:flex;align-items:center;gap:0.5rem;font-family:'Noto Serif',serif;font-weight:600;font-size:1.2rem;color:#121c2a;text-decoration:none;">
+      <a href="/" style="display:flex;align-items:center;gap:0.5rem;font-family:'Noto Serif',serif;font-weight:600;font-size:1.2rem;color:#231f28;text-decoration:none;">
         <img src="/logo-final.svg" alt="CPTSD.in" width="32" height="32" />
         <span>CPTSD.in</span>
       </a>
       <div style="display:flex;align-items:center;gap:1.1rem;font-size:0.875rem;flex-wrap:wrap;">
-        <a href="/learn" style="color:#4a4455;">Learn</a>
-        <a href="/resources" style="color:#4a4455;">Resources</a>
-        <a href="/grounding" style="color:#4a4455;">Grounding</a>
-        <a href="/mental-health-professionals" style="color:#4a4455;">Therapists</a>
+        <a href="/learn" style="color:#554f5d;">Learn</a>
+        <a href="/resources" style="color:#554f5d;">Resources</a>
+        <a href="/grounding" style="color:#554f5d;">Grounding</a>
+        <a href="/mental-health-professionals" style="color:#554f5d;">Therapists</a>
         <a href="/find-help" class="btn btn-primary" style="padding:0.45rem 0.9rem;">Find Help</a>
       </div>
     </nav>
   </header>
   <main class="wrap">${bodyHtml}</main>
-  <footer style="background:#eff3ff;margin-top:3rem;padding:2rem 1.25rem;text-align:center;font-size:0.8rem;color:#4a4455;">
+  <footer style="background:#f3efe9;margin-top:3rem;padding:2rem 1.25rem;text-align:center;font-size:0.8rem;color:#554f5d;">
     CPTSD.in is an independent, non-commercial community public resource (not a clinic or legal entity). Contact <a href="mailto:hello@cptsd.in">hello@cptsd.in</a>.
   </footer>
 </body>
@@ -277,9 +277,9 @@ export default {
           <article class="card">
             <span class="pill">CPTSD.in Psychoeducation</span>
             <h1 style="font-size:2rem;margin:0.9rem 0 0.5rem;">${esc(article.title)}</h1>
-            ${article.publishedAt ? `<p style="font-size:0.82rem;color:#4a4455;margin-top:0;">Published ${esc(new Date(article.publishedAt).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }))}</p>` : ''}
+            ${article.publishedAt ? `<p style="font-size:0.82rem;color:#554f5d;margin-top:0;">Published ${esc(new Date(article.publishedAt).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }))}</p>` : ''}
             <div style="margin-top:1.5rem;">${renderMarkdown(article.content)}</div>
-            <div style="margin-top:2rem;padding:1.25rem;border-radius:0.85rem;background:#eff3ff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+            <div style="margin-top:2rem;padding:1.25rem;border-radius:0.85rem;background:#f3efe9;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
               <p style="margin:0;font-size:0.9rem;">Need a calm reset or verified Indian support?</p>
               <div style="display:flex;gap:0.6rem;">
                 <a href="/grounding" class="btn btn-primary">2-Min Grounding</a>
@@ -311,7 +311,7 @@ export default {
           <article class="card">
             <span class="pill">Anonymous Community Story</span>
             <h1 style="font-size:2rem;margin:0.9rem 0 0.4rem;">${esc(story.title || 'Community Story')}</h1>
-            <p style="font-size:0.85rem;color:#4a4455;margin-top:0;">Shared by ${esc(story.pseudonym)}</p>
+            <p style="font-size:0.85rem;color:#554f5d;margin-top:0;">Shared by ${esc(story.pseudonym)}</p>
             <div style="margin-top:1.5rem;">${renderMarkdown(story.body)}</div>
           </article>`;
         return new Response(
@@ -348,13 +348,13 @@ export default {
           <article class="card">
             <span class="pill">${p.verified ? 'Verified Credentials' : 'Self-Reported Opt-In Listing'}</span>
             <h1 style="font-size:2rem;margin:0.9rem 0 0.35rem;">${esc(p.name)}</h1>
-            ${p.qualification?.degree ? `<p style="color:#630ed4;font-weight:600;margin:0 0 0.5rem;">${esc(p.qualification.degree)}${p.qualification.licenseNumber ? ` · ${esc(p.qualification.licenseNumber)}` : ''}</p>` : ''}
-            <p style="font-size:0.9rem;color:#4a4455;margin-top:0;">${esc(loc)} · Mode: ${esc(p.modeOfDelivery || 'ONLINE')} · ${esc(fee)}</p>
+            ${p.qualification?.degree ? `<p style="color:#56427d;font-weight:600;margin:0 0 0.5rem;">${esc(p.qualification.degree)}${p.qualification.licenseNumber ? ` · ${esc(p.qualification.licenseNumber)}` : ''}</p>` : ''}
+            <p style="font-size:0.9rem;color:#554f5d;margin-top:0;">${esc(loc)} · Mode: ${esc(p.modeOfDelivery || 'ONLINE')} · ${esc(fee)}</p>
             <div style="margin:1.5rem 0;">${renderMarkdown(p.about || '')}</div>
             ${p.languages?.length ? `<p style="font-size:0.9rem;"><strong>Languages:</strong> ${esc(p.languages.join(', '))}</p>` : ''}
             ${p.specializations?.length ? `<p style="font-size:0.9rem;"><strong>Focus & Modalities:</strong> ${esc(p.specializations.map((s) => s.replace(/_/g, ' ')).join(', '))}</p>` : ''}
             <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem;">${contactLinks}</div>
-            <p style="margin-top:1.75rem;font-size:0.78rem;color:#4a4455;background:#eff3ff;padding:0.9rem 1rem;border-radius:0.75rem;">
+            <p style="margin-top:1.75rem;font-size:0.78rem;color:#554f5d;background:#f3efe9;padding:0.9rem 1rem;border-radius:0.75rem;">
               <strong>Community disclaimer:</strong> CPTSD.in is an independent informational directory (not a clinic or referral agency). Please verify credentials and personal fit directly with the practitioner.
             </p>
           </article>`;
