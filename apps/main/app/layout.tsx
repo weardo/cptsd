@@ -7,7 +7,7 @@ import CrisisBanner from '@/components/CrisisBanner';
 import { FloatingPetsContainer } from '@cptsd/pets';
 import { Analytics } from '@/components/Analytics';
 
-// Self-hosted via @fontsource-variable — no network needed at build time
+// Self-hosted via @fontsource-variable (no network needed at build time)
 const notoSerif = localFont({
   src: '../node_modules/@fontsource-variable/noto-serif/files/noto-serif-latin-standard-normal.woff2',
   variable: '--font-noto-serif',

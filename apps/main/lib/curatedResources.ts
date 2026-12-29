@@ -6,7 +6,7 @@ import type { ResourceDoc, ResourceType } from './getAllResources';
  * title or URL) so visitors always have a rich, verified library without manual seeding.
  *
  * Only public institutions, verified helplines, published books, well-known directories,
- * and established collectives are listed here — never unconsented private individuals.
+ * and established collectives are listed here, never unconsented private individuals.
  */
 export const CURATED_PUBLIC_RESOURCES: ResourceDoc[] = [
   // --- INDIA HELPLINES ---

@@ -8,7 +8,7 @@ export default function HeroSection() {
           </h1>
           <p className="text-xl text-on-surface leading-relaxed mb-8">
             Whether you need to talk to someone right now, find a therapist who understands trauma,
-            or simply connect with support communities — this page brings those resources together
+            or simply connect with support communities, this page brings those resources together
             in one place. You do not have to search alone.
           </p>
           <div className="bg-surface-container-high border-l-4 border-primary-container p-6 rounded-xl">

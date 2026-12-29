@@ -5,66 +5,69 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { trackNavigation } from '@/lib/analytics';
 
+const NAV_LINKS = [
+  { href: '/start-here', label: 'Start Here' },
+  { href: '/learn', label: 'Learn' },
+  { href: '/resources', label: 'Resources' },
+  { href: '/grounding', label: 'Grounding' },
+  { href: '/mental-health-professionals', label: 'Therapists' },
+  { href: '/stories', label: 'Stories' },
+  { href: '/about', label: 'About' },
+];
+
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  
+
   return (
     <header className="glass sticky top-0 z-[70]">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className="flex items-center gap-2 text-xl font-semibold text-on-surface hover:text-primary no-underline">
+          <Link
+            href="/"
+            onClick={() => trackNavigation('/', 'Home')}
+            className="flex items-center gap-2 text-xl font-semibold text-on-surface hover:text-primary no-underline"
+          >
             <Image
               src="/logo-final.svg"
               alt="CPTSD.in"
               width={40}
               height={40}
-              className="h-10 w-10"
+              className="h-9 w-9"
               priority
             />
             <span className="font-serif">CPTSD.in</span>
           </Link>
-          <div className="hidden md:flex items-center space-x-6">
-            <Link href="/" onClick={() => trackNavigation('/', 'Home')} className="text-on-surface-variant hover:text-primary no-underline">
-              Home
-            </Link>
-            <Link href="/start-here" onClick={() => trackNavigation('/start-here', 'Start Here')} className="text-on-surface-variant hover:text-primary no-underline">
-              Start Here
-            </Link>
-            <Link href="/learn" onClick={() => trackNavigation('/learn', 'Learn')} className="text-on-surface-variant hover:text-primary no-underline">
-              Learn
-            </Link>
-            <Link href="/live" onClick={() => trackNavigation('/live', 'Live')} className="text-on-surface-variant hover:text-primary no-underline">
-              Live
-            </Link>
-            <Link href="/resources" onClick={() => trackNavigation('/resources', 'Resources')} className="text-on-surface-variant hover:text-primary no-underline">
-              Resources
-            </Link>
-            <Link href="/find-help" onClick={() => trackNavigation('/find-help', 'Find Help')} className="text-on-surface-variant hover:text-primary no-underline">
+
+          <div className="hidden lg:flex items-center space-x-6 text-sm">
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => trackNavigation(item.href, item.label)}
+                className="text-on-surface-variant hover:text-primary no-underline font-medium"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href="/find-help"
+              onClick={() => trackNavigation('/find-help', 'Find Help')}
+              className="inline-flex items-center rounded-lg bg-gradient-to-r from-primary to-primary-container px-4 py-2 text-sm font-medium text-white hover:opacity-90 transition-opacity no-underline"
+            >
               Find Help
             </Link>
-            <Link href="/support" onClick={() => trackNavigation('/support', 'Support')} className="text-on-surface-variant hover:text-primary no-underline">
-              Support
-            </Link>
-            <Link href="/community" onClick={() => trackNavigation('/community', 'Community')} className="text-on-surface-variant hover:text-primary no-underline">
-              Community
-            </Link>
-            <Link href="/featured" onClick={() => trackNavigation('/featured', 'Featured')} className="text-on-surface-variant hover:text-primary no-underline">
-              Featured
-            </Link>
-            <Link href="/about" onClick={() => trackNavigation('/about', 'About')} className="text-on-surface-variant hover:text-primary no-underline">
-              About
-            </Link>
-            <Link
-              href="/blog"
-              onClick={() => trackNavigation('/blog', 'Blog')}
-              className="text-on-surface-variant hover:text-primary no-underline font-medium"
-            >
-              Blog
-            </Link>
           </div>
-          {/* Mobile menu button */}
-          <div className="md:hidden">
+
+          <div className="lg:hidden flex items-center gap-2">
+            <Link
+              href="/find-help"
+              onClick={() => trackNavigation('/find-help', 'Find Help Mobile')}
+              className="inline-flex items-center rounded-lg bg-gradient-to-r from-primary to-primary-container px-3 py-1.5 text-xs font-medium text-white no-underline"
+            >
+              Find Help
+            </Link>
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="text-on-surface-variant hover:text-primary focus:outline-none p-2"
               aria-label="Toggle menu"
@@ -81,10 +84,11 @@ export default function Header() {
             </button>
           </div>
         </div>
-        {/* Mobile menu — background shift instead of border (No-Line Rule) */}
+
+        {/* Mobile menu: background shift instead of border */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-surface-container-low rounded-b-xl">
-            <div className="px-2 pt-2 pb-3 space-y-1">
+          <div className="lg:hidden bg-surface-container-low rounded-b-xl pb-3">
+            <div className="px-2 pt-2 space-y-1">
               <Link
                 href="/"
                 className="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg no-underline"
@@ -92,68 +96,22 @@ export default function Header() {
               >
                 Home
               </Link>
-              <Link
-                href="/start-here"
-                className="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg no-underline"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Start Here
-              </Link>
-              <Link
-                href="/learn"
-                className="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg no-underline"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Learn
-              </Link>
-              <Link
-                href="/live"
-                className="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg no-underline"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Live
-              </Link>
-              <Link
-                href="/resources"
-                className="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg no-underline"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Resources
-              </Link>
+              {NAV_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg no-underline"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
               <Link
                 href="/find-help"
-                className="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg no-underline"
+                className="block px-3 py-2 text-base font-medium text-primary hover:bg-surface-variant rounded-lg no-underline"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Find Help
-              </Link>
-              <Link
-                href="/support"
-                className="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg no-underline"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Support
-              </Link>
-              <Link
-                href="/community"
-                className="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg no-underline"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Community
-              </Link>
-              <Link
-                href="/featured"
-                className="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg no-underline"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Featured
-              </Link>
-              <Link
-                href="/about"
-                className="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg no-underline"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                About
+                Find Help &amp; Helplines
               </Link>
               <Link
                 href="/blog"
@@ -162,6 +120,13 @@ export default function Header() {
               >
                 Blog
               </Link>
+              <Link
+                href="/mental-health-professionals/submit"
+                className="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg no-underline"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                List Your Practice (Free)
+              </Link>
             </div>
           </div>
         )}
@@ -169,4 +134,3 @@ export default function Header() {
     </header>
   );
 }
-

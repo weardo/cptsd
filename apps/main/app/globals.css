@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /* ============================================================
-   CPTSD.in Design System — "The Grounded Sanctuary"
+   CPTSD.in Design System: "The Grounded Sanctuary"
    Trauma-informed, editorial, psychologically safe.
    See DESIGN.md for the full specification.
    ============================================================ */
@@ -18,10 +18,10 @@
   --color-primary: #630ed4;
   --color-primary-container: #7c3aed;
 
-  /* ── Secondary (calm teal/green) ── */
-  --color-secondary-container: #6cf8bb;
-  --color-on-secondary-container: #00714d;
-  --color-secondary-fixed: #6ffbbe;
+  /* ── Secondary (calm sage/eucalyptus) ── */
+  --color-secondary-container: #d6f5e6;
+  --color-on-secondary-container: #0f5c43;
+  --color-secondary-fixed: #c5eedb;
 
   /* ── Semantic text colors ── */
   --color-on-surface: #121c2a;
@@ -52,7 +52,7 @@ body {
   color: var(--color-on-surface);
 }
 
-/* ── Typography — Editorial Voice ── */
+/* Typography: Editorial Voice */
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
@@ -72,21 +72,21 @@ p {
   margin-bottom: 1rem;
 }
 
-/* Links — inherit by default; prose context adds styling */
+/* Links: inherit by default; prose context adds styling */
 a {
   color: inherit;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-/* ── Buttons — Calming, Stable ── */
+/* Buttons: Calming, Stable (scoped to .btn so Tailwind utilities work on bare <button>) */
 
-button, .btn {
-  transition: all 0.3s ease;
+.btn {
+  transition: all 0.25s ease;
   border-radius: var(--radius-lg);
   font-family: var(--font-sans);
   font-weight: 500;
-  padding: 0.75rem 3rem;
+  padding: 0.75rem 2rem;
 }
 
 .btn-primary {
@@ -159,7 +159,7 @@ button, .btn {
   overflow: hidden;
 }
 
-/* ── Prose — Article Content ── */
+/* Prose: Article Content */
 
 .prose {
   max-width: 70ch;
@@ -306,7 +306,7 @@ button, .btn {
 }
 
 /* ============================================================
-   Floating Pets — Preserved from original
+   Floating Pets: Preserved from original
    ============================================================ */
 
 .floating-pets-container {

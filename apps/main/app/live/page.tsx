@@ -75,7 +75,7 @@ export default async function LivePage() {
             <li>Delaying your answer: "I'll think about it and get back to you"</li>
             <li>Practising saying "no" to small, low-stakes requests</li>
             <li>Noticing when you're saying "yes" from fear rather than genuine desire</li>
-            <li>Remembering that setting boundaries is not selfish—it's necessary for your
+            <li>Remembering that setting boundaries is not selfish; it&apos;s necessary for your
               wellbeing</li>
           </ul>
           {peoplePleasingArticles.length > 0 && (

@@ -4,7 +4,7 @@ const roadmapSteps = [
   {
     step: 1,
     title: 'Read this page',
-    description: "Start by reading through this introduction \u2014 it\u2019s designed to be short, gentle, and non-clinical.",
+    description: "Start by reading through this introduction. It\u2019s designed to be short, gentle, and non-clinical.",
     href: null,
   },
   {
@@ -17,7 +17,7 @@ const roadmapSteps = [
   {
     step: 3,
     title: 'Browse daily-life topics',
-    description: 'See how CPTSD traits show up in everyday life — work, relationships, the body, emotions.',
+    description: 'See how CPTSD traits show up in everyday life: work, relationships, the body, and emotions.',
     href: '/live',
     cta: 'Go to Live →',
   },
