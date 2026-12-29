@@ -1,0 +1,173 @@
+---
+import EntityLogo from './EntityLogo.astro';
+---
+
+<div
+  class="relative overflow-hidden rounded-2xl bg-surface-container-lowest p-6 sm:p-7"
+  style="box-shadow: var(--shadow-ambient)"
+>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 420 220"
+    class="pointer-events-none absolute -top-4 -right-6 w-72 opacity-80 select-none"
+  >
+    <defs>
+      <radialGradient id="sanctuarySun" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fde6c4" stop-opacity="0.85" />
+        <stop offset="65%" stop-color="#e8d8ff" stop-opacity="0.4" />
+        <stop offset="100%" stop-color="#f9f9ff" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="sanctuaryHill" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d6f5e6" stop-opacity="0.8" />
+        <stop offset="100%" stop-color="#dee9fd" stop-opacity="0.55" />
+      </linearGradient>
+    </defs>
+    <circle cx="290" cy="86" r="88" fill="url(#sanctuarySun)" />
+    <path d="M 40 220 Q 170 115 290 155 T 420 130 L 420 220 Z" fill="url(#sanctuaryHill)" />
+    <path d="M 275 162 C 275 128, 300 105, 326 98 C 316 126, 300 148, 275 162 Z" fill="#0f5c43" fill-opacity="0.18" />
+    <path d="M 275 162 C 254 138, 240 122, 232 104 C 254 114, 268 134, 275 162 Z" fill="#630ed4" fill-opacity="0.14" />
+  </svg>
+
+  <div class="relative space-y-5">
+    <div class="flex items-center gap-4">
+      <button
+        id="hero-breath-btn"
+        type="button"
+        aria-label="Start 14-second calming breath"
+        class="relative shrink-0 h-16 w-16 rounded-full bg-surface-container-high flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+      >
+        <span
+          id="hero-breath-ring"
+          class="absolute inset-0 rounded-full bg-primary/15 transition-transform duration-1000 animate-pulse scale-105"
+        ></span>
+        <span id="hero-breath-num" class="relative text-xs font-semibold text-primary font-mono">
+          Pause
+        </span>
+      </button>
+
+      <div class="min-w-0">
+        <p id="hero-breath-label" class="text-xs font-semibold uppercase tracking-wider text-primary mb-0">
+          Take one slow breath
+        </p>
+        <p id="hero-breath-sub" class="text-sm text-on-surface font-medium mt-0.5 mb-0">
+          Tap the circle to pace a calm 4-4-6 exhale.
+        </p>
+      </div>
+    </div>
+
+    <div class="space-y-2.5 pt-1">
+      <p class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-0">
+        Where would you like to begin?
+      </p>
+
+      <a
+        href="/grounding"
+        class="flex items-center justify-between gap-3 rounded-xl bg-surface-container-low px-4 py-3 hover:bg-surface-variant transition-colors no-underline"
+      >
+        <div>
+          <p class="text-sm font-semibold text-on-surface mb-0">
+            Feeling overwhelmed or triggered right now?
+          </p>
+          <p class="text-xs text-on-surface-variant mb-0">
+            2-minute grounding &amp; emotional flashback steps
+          </p>
+        </div>
+        <span class="text-primary font-semibold text-sm shrink-0">→</span>
+      </a>
+
+      <a
+        href="/find-help"
+        class="flex items-center justify-between gap-3 rounded-xl bg-surface-container-low px-4 py-3 hover:bg-surface-variant transition-colors no-underline"
+      >
+        <div>
+          <p class="text-sm font-semibold text-on-surface mb-0">
+            Looking for trauma-informed therapy in India?
+          </p>
+          <p class="text-xs text-on-surface-variant mb-0">
+            Sliding-scale collectives, RCI guide &amp; 24x7 helplines
+          </p>
+        </div>
+        <span class="text-primary font-semibold text-sm shrink-0">→</span>
+      </a>
+
+      <a
+        href="tel:14416"
+        onclick="window.trackCptsdEvent && window.trackCptsdEvent('hero_telemanas_call', { location: 'home' })"
+        class="flex items-center justify-between gap-3 rounded-xl bg-secondary-container/75 px-3.5 py-2.5 hover:bg-secondary-container transition-colors no-underline"
+      >
+        <div class="flex items-center gap-3 min-w-0">
+          <EntityLogo name="Tele-MANAS" url="https://telemanas.mohfw.gov.in/" size="sm" />
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-on-secondary-container mb-0 truncate">
+              Free 24x7 India Helpline: Tele-MANAS
+            </p>
+            <p class="text-xs text-on-secondary-container/85 mb-0">
+              Govt. of India multilingual support
+            </p>
+          </div>
+        </div>
+        <span class="font-mono font-bold text-sm text-on-secondary-container shrink-0">
+          14416
+        </span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('hero-breath-btn');
+    var ring = document.getElementById('hero-breath-ring');
+    var num = document.getElementById('hero-breath-num');
+    var label = document.getElementById('hero-breath-label');
+    var sub = document.getElementById('hero-breath-sub');
+    if (!btn || !ring || !num || !label || !sub) return;
+
+    var phases = [
+      { label: 'Breathe in', seconds: 4, scale: 'scale-125' },
+      { label: 'Hold gently', seconds: 4, scale: 'scale-125' },
+      { label: 'Breathe out', seconds: 6, scale: 'scale-95' },
+    ];
+    var active = false;
+    var pIdx = 0;
+    var secs = 4;
+    var timer = null;
+
+    function render() {
+      if (!active) {
+        num.textContent = 'Pause';
+        label.textContent = 'Take one slow breath';
+        sub.textContent = 'Tap the circle to pace a calm 4-4-6 exhale.';
+        ring.className = 'absolute inset-0 rounded-full bg-primary/15 transition-transform duration-1000 animate-pulse scale-105';
+        return;
+      }
+      var p = phases[pIdx];
+      num.textContent = secs + 's';
+      label.textContent = p.label;
+      sub.textContent = 'Unclench your jaw and drop your shoulders.';
+      ring.className = 'absolute inset-0 rounded-full bg-primary/15 transition-transform duration-1000 ' + p.scale;
+    }
+
+    btn.addEventListener('click', function () {
+      active = !active;
+      if (timer) { clearInterval(timer); timer = null; }
+      if (active) {
+        pIdx = 0;
+        secs = phases[0].seconds;
+        if (window.trackCptsdEvent) window.trackCptsdEvent('hero_mini_breath_start', { location: 'home' });
+        render();
+        timer = setInterval(function () {
+          if (secs > 1) {
+            secs -= 1;
+          } else {
+            pIdx = (pIdx + 1) % phases.length;
+            secs = phases[pIdx].seconds;
+          }
+          render();
+        }, 1000);
+      } else {
+        render();
+      }
+    });
+  })();
+</script>

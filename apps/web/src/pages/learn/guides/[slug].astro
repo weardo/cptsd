@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import VisualDiagrams from '../../../components/VisualDiagrams.astro';
+import EntityLogo from '../../../components/EntityLogo.astro';
+import { VISUAL_GUIDES } from '../../../lib/visualGuides';
+import type { VisualGuide } from '../../../lib/visualGuides';
+
+export function getStaticPaths() {
+  return VISUAL_GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: VisualGuide;
+}
+
+const { guide } = Astro.props;
+const others = VISUAL_GUIDES.filter((g) => g.slug !== guide.slug);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: guide.title,
+      description: guide.summary,
+      inLanguage: 'en-IN',
+      publisher: {
+        '@type': 'Organization',
+        name: 'CPTSD.in',
+        url: 'https://cptsd.in/',
+      },
+      mainEntityOfPage: `https://cptsd.in/learn/guides/${guide.slug}`,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: guide.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={guide.title}
+  description={guide.summary}
+  canonicalPath={`/learn/guides/${guide.slug}`}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+    <nav class="text-xs text-on-surface-variant flex items-center gap-2">
+      <a href="/" class="hover:text-primary">Home</a>
+      <span>/</span>
+      <a href="/learn" class="hover:text-primary">Learn</a>
+      <span>/</span>
+      <span class="text-on-surface">{guide.shortTitle}</span>
+    </nav>
+
+    <header class="space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container">
+          {guide.category}
+        </span>
+        <span class="text-xs text-on-surface-variant">{guide.readingTime}</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold text-on-surface leading-tight">{guide.title}</h1>
+      <p class="text-lg text-on-surface-variant leading-relaxed mb-0">{guide.summary}</p>
+    </header>
+
+    <VisualDiagrams id={guide.diagramId} />
+
+    <!-- Story Vignette -->
+    <section class="bg-surface-container-low rounded-2xl p-6 sm:p-8 space-y-3 border-l-4 border-primary">
+      <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-0">
+        Why this matters in everyday life
+      </p>
+      <h2 class="text-xl sm:text-2xl font-bold text-on-surface">{guide.storyVignette.heading}</h2>
+      {guide.storyVignette.paragraphs.map((p) => (
+        <p class="text-on-surface leading-relaxed">{p}</p>
+      ))}
+    </section>
+
+    <!-- Sections -->
+    <div class="space-y-8">
+      {guide.sections.map((sec) => (
+        <section class="space-y-3">
+          <h2 class="text-2xl font-bold text-on-surface">{sec.heading}</h2>
+          {sec.paragraphs.map((p) => (
+            <p class="text-on-surface leading-relaxed">{p}</p>
+          ))}
+          {sec.bullets && (
+            <ul class="list-disc pl-6 space-y-2 text-on-surface">
+              {sec.bullets.map((b) => (
+                <li class="leading-relaxed">{b}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+    </div>
+
+    <!-- Key Takeaways -->
+    <section class="bg-secondary-container/60 rounded-2xl p-6 sm:p-7 space-y-3">
+      <h2 class="text-xl font-bold text-on-secondary-container">Key takeaways</h2>
+      <ul class="space-y-2 text-sm text-on-secondary-container mb-0">
+        {guide.takeaways.map((t) => (
+          <li class="flex items-start gap-2.5">
+            <span class="font-bold shrink-0">✓</span>
+            <span>{t}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- FAQs -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-on-surface">Common questions</h2>
+      <div class="space-y-3">
+        {guide.faqs.map((f) => (
+          <details class="group bg-surface-container-lowest rounded-xl p-5" style="box-shadow: var(--shadow-ambient)">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-4 font-semibold text-on-surface">
+              <span>{f.q}</span>
+              <span class="text-primary text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="text-sm text-on-surface-variant leading-relaxed mt-3 mb-0">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Verified Clinical References with Entity Logos -->
+    <section class="bg-surface-container-low rounded-2xl p-6 space-y-4">
+      <h2 class="text-lg font-bold text-on-surface">Verified clinical &amp; educational references</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {guide.references.map((ref) => (
+          <a
+            href={ref.url}
+            target={ref.url.startsWith('https://cptsd.in') ? undefined : '_blank'}
+            rel={ref.url.startsWith('https://cptsd.in') ? undefined : 'noopener noreferrer'}
+            class="flex items-center gap-3 bg-surface-container-lowest rounded-xl p-3.5 no-underline hover:bg-surface-variant transition-colors"
+            style="box-shadow: var(--shadow-ambient)"
+          >
+            <EntityLogo name={ref.label} url={ref.url} size="sm" />
+            <span class="text-sm font-medium text-on-surface leading-snug">{ref.label}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Gentle CTA -->
+    <section class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="box-shadow: var(--shadow-ambient)">
+      <div>
+        <h2 class="text-xl font-bold text-on-surface mb-1">Need a steadying pause or real support?</h2>
+        <p class="text-sm text-on-surface-variant mb-0">
+          Try our 2-minute Grounding Tool or explore verified Indian helplines and sliding-scale therapy.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <a href="/grounding" class="btn btn-primary !py-2.5 !px-5 !text-sm">2-Min Grounding</a>
+        <a href="/find-help" class="btn btn-secondary !py-2.5 !px-5 !text-sm">Find Help in India</a>
+      </div>
+    </section>
+
+    <!-- Related Visual Guides -->
+    <section class="space-y-4 pt-4">
+      <h2 class="text-xl font-bold text-on-surface">More visual guides</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {others.map((o) => (
+          <a href={`/learn/guides/${o.slug}`} class="bg-surface-container-lowest rounded-xl p-5 no-underline hover:bg-surface-variant transition-colors" style="box-shadow: var(--shadow-ambient)">
+            <span class="text-[11px] font-semibold text-primary uppercase tracking-wider">{o.category}</span>
+            <p class="font-semibold text-on-surface mt-1 mb-1">{o.shortTitle}</p>
+            <p class="text-xs text-on-surface-variant mb-0 line-clamp-2">{o.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

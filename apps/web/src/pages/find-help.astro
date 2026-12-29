@@ -1,0 +1,445 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EntityLogo from '../components/EntityLogo.astro';
+import { HELPLINES, DIRECTORIES_AND_HOSPITALS } from '../lib/resources';
+
+const DISCOVERY_QUESTIONS = [
+  'Have you worked with Complex PTSD, childhood emotional neglect, or relational trauma before?',
+  'Which trauma-informed approaches do you use beyond general talk therapy (for example EMDR, IFS, Somatic work, or attachment-based therapy)?',
+  'How do you help clients stay grounded if sessions bring up emotional flashbacks or dissociation?',
+  'What is your training and registration (for example M.A./M.Sc. Psychology, M.Phil Clinical Psychology with RCI CRR, or MD Psychiatry)?',
+  'How do you navigate Indian family dynamics, cultural stigma, or living with family while working on boundaries?',
+  'What are your session fees, cancellation policy, and do you have sliding-scale slots?',
+  'Do you offer a brief 10-to-15-minute intro call so we can check if we feel like a safe fit?',
+  'How do you keep client notes and session confidentiality secure (especially for online sessions)?',
+];
+
+const MODALITIES = [
+  {
+    name: 'EMDR',
+    full: 'Eye Movement Desensitization & Reprocessing',
+    summary:
+      'Uses structured bilateral stimulation to help the brain reprocess stuck traumatic memories so they feel less raw and overwhelming.',
+  },
+  {
+    name: 'IFS',
+    full: 'Internal Family Systems (Parts Work)',
+    summary:
+      'Helps you meet protective parts (like perfectionism, people-pleasing, or shutdown) with curiosity rather than shame.',
+  },
+  {
+    name: 'Somatic Therapy',
+    full: 'Somatic Experiencing / Body-Based Work',
+    summary:
+      'Works gently with nervous-system tension, freeze states, and body sensations where chronic trauma often lingers.',
+  },
+  {
+    name: 'Trauma-Informed CBT / DBT',
+    full: 'Skills & Nervous-System Regulation',
+    summary:
+      'Builds practical distress-tolerance, emotional regulation, and boundary skills while keeping pacing trauma-safe.',
+  },
+];
+
+function formatHost(url?: string): string | null {
+  if (!url) return null;
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return null;
+  }
+}
+
+function firstPhoneHref(phone?: string): string | null {
+  if (!phone) return null;
+  const first = phone.split('/')[0].trim().replace(/[^0-9+]/g, '');
+  return first ? `tel:${first}` : null;
+}
+---
+
+<BaseLayout
+  title="Find Help in India - Helplines, Sliding-Scale Therapy & RCI Guide"
+  description="Free 24x7 Indian mental health helplines (Tele-MANAS, KIRAN, iCall), sliding-scale trauma collectives, public hospitals (NIMHANS, IHBAS), and an 8-question guide to choosing a trauma-informed therapist in India."
+  canonicalPath="/find-help"
+>
+  <!-- Hero -->
+  <section class="bg-surface-container-low py-10 md:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="max-w-3xl space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-0">
+          India Mental Health Support Hub
+        </p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-on-surface">
+          Find help &amp; trauma-informed care in India
+        </h1>
+        <p class="text-lg text-on-surface-variant leading-relaxed mb-0">
+          Whether you need someone to talk to tonight, an affordable sliding-scale therapist, or a
+          public hospital referral, start with the verified Indian options below.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2.5 text-sm">
+        <a href="#helplines" class="px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container font-semibold no-underline hover:opacity-90">
+          24x7 Indian Helplines
+        </a>
+        <a href="#therapists" class="px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface font-medium no-underline hover:bg-surface-variant">
+          Community Therapists
+        </a>
+        <a href="#directories" class="px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface font-medium no-underline hover:bg-surface-variant">
+          Sliding-Scale &amp; Hospitals
+        </a>
+        <a href="#choosing-a-therapist" class="px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface font-medium no-underline hover:bg-surface-variant">
+          RCI &amp; 8-Question Guide
+        </a>
+        <a href="/grounding" class="px-4 py-2 rounded-full bg-surface-container-high text-primary font-semibold no-underline hover:bg-surface-variant">
+          2-Min Grounding Tool →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Indian Crisis & Support Helplines -->
+  <section id="helplines" class="bg-surface py-14 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-1">
+            Immediate &amp; Confidential Support
+          </p>
+          <h2 class="text-3xl font-bold text-on-surface">Indian Mental Health Helplines</h2>
+          <p class="text-on-surface-variant mt-1 mb-0">
+            Free and confidential telephone services across India. For immediate physical danger, call <strong>112</strong>.
+          </p>
+        </div>
+        <a href="tel:14416" class="btn btn-primary !py-2.5 !px-5 !text-sm shrink-0">
+          Call Tele-MANAS (14416)
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {HELPLINES.map((h) => {
+          const telHref = firstPhoneHref(h.phone);
+          const host = formatHost(h.url);
+          return (
+            <div class="bg-surface-container-lowest rounded-2xl p-5 flex flex-col gap-3.5" style="box-shadow: var(--shadow-ambient)">
+              <div class="flex items-start gap-3.5">
+                <EntityLogo name={h.title} url={h.url} />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    {h.isFeatured && (
+                      <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">
+                        24x7 / Key Helpline
+                      </span>
+                    )}
+                    {host && <span class="text-[11px] text-on-surface-variant truncate">{host}</span>}
+                  </div>
+                  <h3 class="text-base font-semibold text-on-surface mt-1 leading-snug">{h.title}</h3>
+                </div>
+              </div>
+
+              <p class="text-sm text-on-surface-variant leading-relaxed flex-1 mb-0">
+                {h.description}
+              </p>
+
+              <div class="space-y-2 pt-2 border-t border-outline-variant/20">
+                {h.phone && (
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-sm font-bold text-on-surface">{h.phone}</span>
+                    {telHref && (
+                      <a
+                        href={telHref}
+                        onclick={`window.trackCptsdEvent && window.trackCptsdEvent('helpline_call', { name: '${h.title.replace(/'/g, '')}' })`}
+                        class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold no-underline hover:opacity-90"
+                      >
+                        Call →
+                      </a>
+                    )}
+                  </div>
+                )}
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-on-surface-variant">
+                  <span>{h.region || 'All India'}</span>
+                  {h.url && (
+                    <a href={h.url} target="_blank" rel="noopener noreferrer" class="text-primary font-medium hover:text-primary-container">
+                      Official site ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Opt-In Community Directory Preview -->
+  <section id="therapists" class="bg-surface-container-low py-14 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-1">
+            Consent-Based Community Directory
+          </p>
+          <h2 class="text-3xl font-bold text-on-surface">
+            Trauma-informed mental health professionals
+          </h2>
+          <p class="text-on-surface-variant mt-1 mb-0">
+            Free public directory of opt-in therapists, psychologists, psychiatrists, and collectives
+            serving clients in India.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="/mental-health-professionals" class="btn btn-secondary !py-2.5 !px-5 !text-sm">
+            Browse directory
+          </a>
+          <a href="/mental-health-professionals/submit" class="btn btn-primary !py-2.5 !px-5 !text-sm">
+            List your practice (Free) →
+          </a>
+        </div>
+      </div>
+
+      <div id="find-help-pros-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="md:col-span-3 bg-surface-container-lowest rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="box-shadow: var(--shadow-ambient)">
+          <div class="space-y-1.5 max-w-2xl">
+            <h3 class="text-lg font-semibold text-on-surface">
+              We are actively onboarding trauma-informed practitioners across India
+            </h3>
+            <p class="text-sm text-on-surface-variant mb-0">
+              Every listing is voluntary, free forever, and reviewed before publishing. Until our
+              local directory grows, explore the 12 verified Indian collectives, sliding-scale
+              directories, and public hospitals directly below.
+            </p>
+          </div>
+          <a href="/mental-health-professionals/submit" class="btn btn-primary !py-2.5 !px-5 !text-sm shrink-0">
+            Submit a free listing →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Verified Indian Therapy Directories, Sliding-Scale Collectives & Hospitals -->
+  <section id="directories" class="bg-surface py-14 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-1">
+            Verified Indian Institutions &amp; Collectives
+          </p>
+          <h2 class="text-3xl font-bold text-on-surface">
+            Sliding-scale collectives, therapist directories &amp; public hospitals
+          </h2>
+          <p class="text-on-surface-variant mt-1 mb-0">
+            Established Indian organisations, crowdsourced affordable lists, and government
+            hospitals where you can find vetted trauma-aware care.
+          </p>
+        </div>
+        <a href="/resources" class="text-primary font-medium text-sm hover:text-primary-container shrink-0">
+          See all 40+ resources →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {DIRECTORIES_AND_HOSPITALS.map((item) => {
+          const host = formatHost(item.url);
+          return (
+            <div class="bg-surface-container-lowest rounded-2xl p-5 flex flex-col gap-3.5" style="box-shadow: var(--shadow-ambient)">
+              <div class="flex items-start gap-3.5">
+                <EntityLogo name={item.title} url={item.url} />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-surface-container-low text-primary">
+                      {item.type === 'NGO' ? 'Hospital / NGO' : 'Directory / Collective'}
+                    </span>
+                    {host && <span class="text-[11px] text-on-surface-variant truncate">{host}</span>}
+                  </div>
+                  <h3 class="text-base font-semibold text-on-surface mt-1 leading-snug">{item.title}</h3>
+                </div>
+              </div>
+
+              <p class="text-sm text-on-surface-variant leading-relaxed flex-1 mb-0">
+                {item.description}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5">
+                {(item.tags || []).slice(0, 4).map((tag) => (
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant/20 text-xs">
+                <span class="text-on-surface-variant">{item.region || 'All India'}</span>
+                {item.url && (
+                  <a href={item.url} target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:text-primary-container">
+                    Visit website ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive India Therapy Navigation Guide -->
+  <section id="choosing-a-therapist" class="bg-surface-container-low py-16 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="max-w-3xl space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-0">
+          India Therapy Navigation Guide
+        </p>
+        <h2 class="font-serif text-3xl font-bold text-on-surface">
+          How to choose a trauma-informed therapist in India
+        </h2>
+        <p class="text-on-surface-variant leading-relaxed mb-0">
+          Finding safe mental health care in India can feel confusing because titles, degrees, and
+          fees vary widely. Use this quick reference to verify credentials and know what to ask
+          before booking.
+        </p>
+      </div>
+
+      <!-- Credentials Decoder -->
+      <div class="space-y-4">
+        <h3 class="text-xl font-semibold text-on-surface">
+          1. Understanding titles &amp; credentials in India
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-surface-container-lowest rounded-xl p-5 space-y-2" style="box-shadow: var(--shadow-ambient)">
+            <p class="font-semibold text-on-surface mb-0">Clinical Psychologist</p>
+            <p class="text-xs text-primary font-medium mb-0">M.Phil / Psy.D + RCI CRR Number</p>
+            <p class="text-sm text-on-surface-variant leading-relaxed mb-0">
+              Licensed by the Rehabilitation Council of India (RCI) to perform formal clinical
+              assessments, diagnose conditions, and provide psychotherapy. Verify CRR numbers on{' '}
+              <a href="https://rehabcouncil.nic.in/" target="_blank" rel="noopener noreferrer" class="text-primary font-medium">
+                rehabcouncil.nic.in ↗
+              </a>
+            </p>
+          </div>
+          <div class="bg-surface-container-lowest rounded-xl p-5 space-y-2" style="box-shadow: var(--shadow-ambient)">
+            <p class="font-semibold text-on-surface mb-0">Counselling Psychologist / Therapist</p>
+            <p class="text-xs text-primary font-medium mb-0">M.A. / M.Sc. Psychology + Trauma Training</p>
+            <p class="text-sm text-on-surface-variant leading-relaxed mb-0">
+              Provides ongoing talk, relational, somatic, or trauma-informed therapy. They do not
+              prescribe medication or hold an RCI CRR unless M.Phil-trained, so always ask about
+              supervised practice and trauma-specific training.
+            </p>
+          </div>
+          <div class="bg-surface-container-lowest rounded-xl p-5 space-y-2" style="box-shadow: var(--shadow-ambient)">
+            <p class="font-semibold text-on-surface mb-0">Psychiatrist</p>
+            <p class="text-xs text-primary font-medium mb-0">MBBS + MD / DPM / DNB (NMC Registered)</p>
+            <p class="text-sm text-on-surface-variant leading-relaxed mb-0">
+              Medical doctor who can diagnose and prescribe medication (helpful when severe
+              insomnia, panic, or depression make daily life or therapy hard). Often works
+              alongside a psychologist for psychotherapy.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modalities -->
+      <div class="space-y-4">
+        <h3 class="text-xl font-semibold text-on-surface">
+          2. Common CPTSD &amp; trauma modalities to look for
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {MODALITIES.map((m) => (
+            <div class="bg-surface-container-lowest rounded-xl p-5 space-y-1.5" style="box-shadow: var(--shadow-ambient)">
+              <p class="font-semibold text-on-surface mb-0">{m.name}</p>
+              <p class="text-xs text-primary font-medium mb-0">{m.full}</p>
+              <p class="text-xs text-on-surface-variant leading-relaxed pt-1 mb-0">{m.summary}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Interactive 8-Question Discovery Call Checklist -->
+      <div class="bg-surface-container-lowest rounded-xl p-6 sm:p-8 space-y-5" style="box-shadow: var(--shadow-ambient)">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-semibold text-on-surface">
+              3. Questions to ask in a first / intro call
+            </h3>
+            <p class="text-sm text-on-surface-variant mt-1 mb-0">
+              A good trauma-informed therapist welcomes these questions. Check off the ones you
+              want to ask or copy the list to your notes.
+            </p>
+          </div>
+          <button
+            id="copy-questions-btn"
+            type="button"
+            class="shrink-0 px-4 py-2 rounded-lg text-sm font-medium bg-surface-container-high text-on-surface hover:bg-surface-variant transition-colors cursor-pointer"
+          >
+            Copy all questions
+          </button>
+        </div>
+
+        <ul class="space-y-2.5">
+          {DISCOVERY_QUESTIONS.map((q) => (
+            <li>
+              <label class="flex items-start gap-3 cursor-pointer rounded-lg p-2.5 hover:bg-surface-container-low transition-colors">
+                <input type="checkbox" class="discovery-q-cb mt-0.5 h-4 w-4 rounded accent-primary" />
+                <span class="discovery-q-text text-sm leading-relaxed text-on-surface">{q}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('.discovery-q-cb').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          var txt = cb.nextElementSibling;
+          if (!txt) return;
+          txt.classList.toggle('line-through', cb.checked);
+          txt.classList.toggle('text-on-surface-variant', cb.checked);
+        });
+      });
+
+      var copyBtn = document.getElementById('copy-questions-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var qs = Array.from(document.querySelectorAll('.discovery-q-text')).map(function (el, i) {
+            return (i + 1) + '. ' + el.textContent.trim();
+          }).join('\n');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(qs).then(function () {
+              copyBtn.textContent = 'Copied checklist ✓';
+              if (window.trackCptsdEvent) window.trackCptsdEvent('copy_therapist_questions', { location: 'find-help' });
+              setTimeout(function () { copyBtn.textContent = 'Copy all questions'; }, 2500);
+            }).catch(function () {});
+          }
+        });
+      }
+
+      // Live preview of active CMS professionals if any are published
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      fetch('/api/cms/content')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.professionals) || data.professionals.length === 0) return;
+          var grid = document.getElementById('find-help-pros-grid');
+          if (!grid) return;
+          grid.innerHTML = data.professionals.slice(0, 6).map(function (p) {
+            var loc = [p.location && p.location.city, p.location && p.location.state].filter(Boolean).join(', ') || 'Online / India';
+            var fee = p.sessionFee && p.sessionFee.amount ? '₹' + p.sessionFee.amount + '/session' : (p.sessionFee && p.sessionFee.notes ? p.sessionFee.notes : 'Contact for fees');
+            var badge = p.verified ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">Verified</span>' : '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant">Self-Reported</span>';
+            return '<a href="/mental-health-professionals/' + encodeURIComponent(p.slug) + '" class="bg-surface-container-lowest rounded-2xl p-5 flex flex-col gap-2 no-underline hover:bg-surface-variant transition-colors" style="box-shadow: var(--shadow-ambient)">' +
+              '<div class="flex items-center justify-between gap-2">' + badge + '<span class="text-xs text-on-surface-variant">' + esc(p.modeOfDelivery || 'ONLINE') + '</span></div>' +
+              '<h3 class="text-base font-semibold text-on-surface">' + esc(p.name) + '</h3>' +
+              '<p class="text-xs text-on-surface-variant mb-0">' + esc(loc) + ' · ' + esc(fee) + '</p>' +
+              '<p class="text-sm text-on-surface-variant line-clamp-2 flex-1 mb-0">' + esc(p.about || '') + '</p>' +
+              '<span class="text-xs font-semibold text-primary pt-1">View profile →</span></a>';
+          }).join('');
+        })
+        .catch(function () {});
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { VISUAL_GUIDES } from '../lib/visualGuides';
+---
+
+<BaseLayout
+  title="Blog & Articles - Complex PTSD in India"
+  description="Plain-language psychoeducational articles, visual guides, and reflections on Complex PTSD, emotional neglect, and trauma recovery in India."
+  canonicalPath="/blog"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    <div class="max-w-3xl space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-0">Reading Library</p>
+      <h1 class="text-4xl font-bold text-on-surface">Blog &amp; Psychoeducation</h1>
+      <p class="text-lg text-on-surface-variant mb-0">
+        Articles and illustrated guides written for people navigating complex trauma in India.
+      </p>
+    </div>
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-on-surface">Published Articles</h2>
+      <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <p class="text-sm text-on-surface-variant">Loading published articles...</p>
+      </div>
+    </section>
+
+    <section class="space-y-4 pt-6 border-t border-outline-variant/25">
+      <h2 class="text-2xl font-bold text-on-surface">Illustrated Visual Guides</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {VISUAL_GUIDES.map((g) => (
+          <a href={`/learn/guides/${g.slug}`} class="bg-surface-container-lowest rounded-xl p-6 flex flex-col no-underline hover:bg-surface-variant transition-colors" style="box-shadow: var(--shadow-ambient)">
+            <span class="text-[11px] font-semibold text-primary uppercase tracking-wider mb-2">{g.category}</span>
+            <h3 class="text-lg font-semibold text-on-surface mb-2">{g.shortTitle}</h3>
+            <p class="text-sm text-on-surface-variant flex-1 mb-3">{g.summary}</p>
+            <span class="text-sm font-medium text-primary">Read visual guide →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      fetch('/api/cms/content')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var grid = document.getElementById('blog-grid');
+          if (!grid) return;
+          var list = data && Array.isArray(data.articles) ? data.articles : [];
+          if (list.length === 0) {
+            grid.innerHTML = '<p class="text-sm text-on-surface-variant md:col-span-3">Explore our illustrated visual guides below while new blog posts are being published.</p>';
+            return;
+          }
+          grid.innerHTML = list.map(function (a) {
+            var href = (a.isLearnResource ? '/learn/' : '/blog/') + encodeURIComponent(a.slug);
+            var ex = a.excerpt || String(a.content || '').replace(/[#*_`[\]()]/g, '').slice(0, 170) + '...';
+            var dateStr = a.publishedAt ? new Date(a.publishedAt).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+            return '<a href="' + href + '" class="bg-surface-container-lowest rounded-2xl p-6 flex flex-col no-underline hover:bg-surface-variant transition-colors" style="box-shadow: var(--shadow-ambient)">' +
+              '<h3 class="text-xl font-semibold text-on-surface mb-2">' + esc(a.title) + '</h3>' +
+              '<p class="text-sm text-on-surface-variant leading-relaxed flex-1 mb-4">' + esc(ex) + '</p>' +
+              '<div class="flex items-center justify-between text-xs text-on-surface-variant"><span>' + esc(dateStr) + '</span><span class="text-primary font-semibold">Read →</span></div></a>';
+          }).join('');
+        })
+        .catch(function () {});
+    })();
+  </script>
+</BaseLayout>

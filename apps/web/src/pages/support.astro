@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EntityLogo from '../components/EntityLogo.astro';
+import { HELPLINES } from '../lib/resources';
+---
+
+<BaseLayout
+  title="Support & Helplines in India"
+  description="Free 24x7 Indian mental health helplines, immediate grounding options, and crisis support pathways."
+  canonicalPath="/support"
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <div class="space-y-3">
+      <h1 class="text-4xl font-bold text-on-surface">Support &amp; Helplines</h1>
+      <p class="text-lg text-on-surface-variant leading-relaxed mb-0">
+        If you are feeling overwhelmed, unsafe, or need a confidential person to speak with in
+        India, reach out to one of the verified free helplines below. In an immediate physical
+        emergency, dial <strong>112</strong>.
+      </p>
+    </div>
+
+    <div id="helplines" class="grid grid-cols-1 md:grid-cols-2 gap-5 scroll-mt-20">
+      {HELPLINES.map((h) => (
+        <div class="bg-surface-container-lowest rounded-2xl p-5 flex flex-col gap-3" style="box-shadow: var(--shadow-ambient)">
+          <div class="flex items-start gap-3.5">
+            <EntityLogo name={h.title} url={h.url} />
+            <div class="min-w-0 flex-1">
+              <h2 class="text-base font-semibold text-on-surface leading-snug">{h.title}</h2>
+              <p class="text-xs text-on-surface-variant mt-0.5 mb-0">{h.region}</p>
+            </div>
+          </div>
+          <p class="text-sm text-on-surface-variant leading-relaxed flex-1 mb-0">{h.description}</p>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant/20">
+            <span class="font-mono text-sm font-bold text-on-surface">{h.phone}</span>
+            {h.phone && (
+              <a
+                href={`tel:${h.phone.split('/')[0].trim().replace(/[^0-9+]/g, '')}`}
+                class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold no-underline"
+              >
+                Call now →
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="bg-surface-container-low rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-bold text-on-surface mb-1">Looking for ongoing therapy in India?</h2>
+        <p class="text-sm text-on-surface-variant mb-0">
+          See sliding-scale collectives, public hospitals (NIMHANS, IHBAS), and our RCI guide.
+        </p>
+      </div>
+      <a href="/find-help" class="btn btn-primary shrink-0">Go to Find Help →</a>
+    </div>
+  </div>
+</BaseLayout>

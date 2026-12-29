@@ -1,0 +1,324 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EntityLogo from '../components/EntityLogo.astro';
+import { CURATED_PUBLIC_RESOURCES, RESOURCE_TYPE_LABELS } from '../lib/resources';
+
+const TABS = [
+  { id: 'ALL', label: `All (${CURATED_PUBLIC_RESOURCES.length})` },
+  { id: 'HELPLINE', label: 'Helplines' },
+  { id: 'THERAPY_DIRECTORY', label: 'Therapy Directories' },
+  { id: 'NGO', label: 'Hospitals & NGOs' },
+  { id: 'BOOK', label: 'Books & Workbooks' },
+  { id: 'EDUCATIONAL_SITE', label: 'Clinical & Educational' },
+  { id: 'COMMUNITY', label: 'Peer Communities' },
+];
+
+const QUICK_TAGS = ['crisis', 'sliding-scale', 'trauma-informed', 'CPTSD', 'emotional neglect', 'EMDR', 'IFS', 'video', 'free'];
+
+function formatHost(url?: string): string | null {
+  if (!url) return null;
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return null;
+  }
+}
+---
+
+<BaseLayout
+  title="CPTSD Resources Library - India Helplines, Collectives, Books & Clinical Guides"
+  description="Searchable library of 40+ verified CPTSD resources: Indian mental health helplines, sliding-scale collectives, public hospitals (NIMHANS, IHBAS), WHO ICD-11, foundational books, and peer communities."
+  canonicalPath="/resources"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div class="max-w-3xl space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-0">
+        Curated Public Library
+      </p>
+      <h1 class="text-4xl font-bold text-on-surface">CPTSD &amp; Mental Health Resources</h1>
+      <p class="text-lg text-on-surface-variant leading-relaxed mb-0">
+        Verified Indian helplines, sliding-scale therapy collectives, public hospitals, WHO ICD-11
+        references, books, licensed therapist channels, and peer support communities.
+      </p>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="bg-surface-container-low rounded-2xl p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input
+          id="res-search"
+          type="search"
+          placeholder="Search by organisation, city, book, modality (e.g. NIMHANS, EMDR, sliding-scale, Pete Walker)..."
+          class="flex-1 rounded-xl bg-surface-container-lowest border border-outline-variant/40 px-4 py-2.5 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
+        />
+        <button
+          id="res-reset"
+          type="button"
+          class="hidden px-4 py-2.5 rounded-xl text-sm font-medium bg-surface-container-high text-on-surface hover:bg-surface-variant cursor-pointer"
+        >
+          Clear filters
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Resource categories">
+        {TABS.map((t, i) => (
+          <button
+            type="button"
+            data-res-tab={t.id}
+            class={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+              i === 0
+                ? 'bg-primary text-white'
+                : 'bg-surface-container-lowest text-on-surface-variant hover:bg-surface-variant'
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-xs text-on-surface-variant mr-1">Quick tags:</span>
+        {QUICK_TAGS.map((tag) => (
+          <button
+            type="button"
+            data-res-tag={tag}
+            class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-surface-container-lowest text-on-surface-variant hover:bg-surface-variant cursor-pointer transition-colors"
+          >
+            #{tag}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <p id="res-count" class="text-sm text-on-surface-variant mb-0">
+      Showing {CURATED_PUBLIC_RESOURCES.length} verified resources
+    </p>
+
+    <!-- Resource Cards Grid (Every entity rendered with EntityLogo) -->
+    <div id="res-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {CURATED_PUBLIC_RESOURCES.map((item) => {
+        const host = formatHost(item.url);
+        const searchBlob = [
+          item.title,
+          item.description,
+          item.region || '',
+          item.phone || '',
+          ...(item.tags || []),
+          ...(item.languages || []),
+          host || '',
+        ]
+          .join(' ')
+          .toLowerCase();
+        return (
+          <article
+            class="res-card bg-surface-container-lowest rounded-2xl p-5 flex flex-col gap-3.5"
+            style="box-shadow: var(--shadow-ambient)"
+            data-type={item.type}
+            data-tags={(item.tags || []).map((t) => t.toLowerCase()).join('|')}
+            data-search={searchBlob}
+          >
+            <div class="flex items-start gap-3.5">
+              <EntityLogo name={item.title} url={item.url} />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-surface-container-low text-primary">
+                    {RESOURCE_TYPE_LABELS[item.type]}
+                  </span>
+                  {host && <span class="text-[11px] text-on-surface-variant truncate">{host}</span>}
+                </div>
+                <h2 class="text-base font-semibold text-on-surface mt-1 leading-snug">{item.title}</h2>
+              </div>
+            </div>
+
+            <p class="text-sm text-on-surface-variant leading-relaxed flex-1 mb-0">
+              {item.description}
+            </p>
+
+            {item.phone && (
+              <div class="rounded-lg bg-secondary-container/60 px-3 py-1.5 flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold text-on-secondary-container">{item.phone}</span>
+                <a
+                  href={`tel:${item.phone.split('/')[0].trim().replace(/[^0-9+]/g, '')}`}
+                  class="text-xs font-semibold text-on-secondary-container no-underline hover:underline"
+                >
+                  Call →
+                </a>
+              </div>
+            )}
+
+            {item.tags && item.tags.length > 0 && (
+              <div class="flex flex-wrap gap-1.5">
+                {item.tags.slice(0, 4).map((tag) => (
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant/20 text-xs">
+              <span class="text-on-surface-variant truncate">{item.region || 'Online'}</span>
+              {item.url && (
+                <a href={item.url} target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:text-primary-container shrink-0">
+                  Open resource ↗
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div id="res-empty" class="hidden text-center py-12 bg-surface-container-low rounded-2xl space-y-3">
+      <p class="text-base font-semibold text-on-surface mb-0">No matching resources found</p>
+      <p class="text-sm text-on-surface-variant mb-0">Try clearing your search or selecting "All" categories.</p>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var activeType = 'ALL';
+      var activeTag = '';
+      var searchInput = document.getElementById('res-search');
+      var resetBtn = document.getElementById('res-reset');
+      var countEl = document.getElementById('res-count');
+      var emptyEl = document.getElementById('res-empty');
+      var grid = document.getElementById('res-grid');
+
+      function applyFilters() {
+        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var cards = Array.from(document.querySelectorAll('.res-card'));
+        var shown = 0;
+        cards.forEach(function (card) {
+          var matchType = activeType === 'ALL' || card.getAttribute('data-type') === activeType;
+          var tags = card.getAttribute('data-tags') || '';
+          var matchTag = !activeTag || tags.indexOf(activeTag.toLowerCase()) !== -1;
+          var blob = card.getAttribute('data-search') || '';
+          var matchQ = !q || blob.indexOf(q) !== -1;
+          var ok = matchType && matchTag && matchQ;
+          card.style.display = ok ? '' : 'none';
+          if (ok) shown += 1;
+        });
+        if (countEl) countEl.textContent = 'Showing ' + shown + ' verified resource' + (shown === 1 ? '' : 's');
+        if (emptyEl) emptyEl.classList.toggle('hidden', shown > 0);
+        if (resetBtn) resetBtn.classList.toggle('hidden', activeType === 'ALL' && !activeTag && !q);
+      }
+
+      document.querySelectorAll('[data-res-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeType = btn.getAttribute('data-res-tab');
+          document.querySelectorAll('[data-res-tab]').forEach(function (b) {
+            var isAct = b === btn;
+            b.className = isAct
+              ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer bg-primary text-white'
+              : 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer bg-surface-container-lowest text-on-surface-variant hover:bg-surface-variant';
+          });
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll('[data-res-tag]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var t = btn.getAttribute('data-res-tag');
+          activeTag = activeTag === t ? '' : t;
+          document.querySelectorAll('[data-res-tag]').forEach(function (b) {
+            var isAct = b.getAttribute('data-res-tag') === activeTag;
+            b.className = isAct
+              ? 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-primary text-white cursor-pointer transition-colors'
+              : 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-surface-container-lowest text-on-surface-variant hover:bg-surface-variant cursor-pointer transition-colors';
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          activeType = 'ALL';
+          activeTag = '';
+          if (searchInput) searchInput.value = '';
+          var firstTab = document.querySelector('[data-res-tab="ALL"]');
+          if (firstTab) firstTab.click();
+          document.querySelectorAll('[data-res-tag]').forEach(function (b) {
+            b.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-surface-container-lowest text-on-surface-variant hover:bg-surface-variant cursor-pointer transition-colors';
+          });
+          applyFilters();
+        });
+      }
+
+      // Live append any custom resources added in cms.cptsd.in
+      var TYPE_LABELS = {
+        HELPLINE: 'Helpline',
+        THERAPY_DIRECTORY: 'Therapy Directory',
+        NGO: 'Hospital / NGO',
+        BOOK: 'Book / Workbook',
+        EDUCATIONAL_SITE: 'Clinical & Educational',
+        COMMUNITY: 'Peer Community',
+        OTHER: 'Resource',
+      };
+      function esc(s) {
+        return String(s || '').replace(/[—–]/g, '-').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function normUrl(u) {
+        return String(u || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
+      }
+      function normTitle(t) {
+        return String(t || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      }
+      function getHost(u) {
+        try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+      }
+      fetch('/api/cms/content')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.resources) || !grid) return;
+          var existingTitles = new Set(Array.from(grid.querySelectorAll('h2')).map(function (el) { return normTitle(el.textContent); }));
+          var existingUrls = new Set(Array.from(grid.querySelectorAll('a[target="_blank"]')).map(function (el) { return normUrl(el.getAttribute('href')); }));
+          var added = 0;
+          data.resources.forEach(function (r) {
+            var nt = normTitle(r.title);
+            var nu = normUrl(r.url);
+            if (!nt || existingTitles.has(nt) || (nu && existingUrls.has(nu))) return;
+            existingTitles.add(nt);
+            if (nu) existingUrls.add(nu);
+            var host = getHost(r.url);
+            var logo = host ? 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=128' : '';
+            var initials = String(r.title || '').replace(/[^a-zA-Z0-9\s]/g, '').trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0] || ''; }).join('').toUpperCase() || 'R';
+            var typeLabel = TYPE_LABELS[r.type] || 'Resource';
+            var art = document.createElement('article');
+            art.className = 'res-card bg-surface-container-lowest rounded-2xl p-5 flex flex-col gap-3.5';
+            art.style.boxShadow = 'var(--shadow-ambient)';
+            art.setAttribute('data-type', r.type || 'OTHER');
+            art.setAttribute('data-tags', (r.tags || []).join('|').toLowerCase());
+            art.setAttribute('data-search', [r.title, r.description, r.region || '', host].join(' ').toLowerCase());
+            art.innerHTML =
+              '<div class="flex items-start gap-3.5">' +
+                '<div class="shrink-0 h-12 w-12 rounded-xl bg-white border border-outline-variant/25 flex items-center justify-center overflow-hidden relative shadow-xs">' +
+                  (logo ? '<img src="' + logo + '" alt="" class="h-8 w-8 object-contain" onload="if(this.naturalWidth<=16){this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';}" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';" /><span style="display:none" class="inset-0 absolute items-center justify-center bg-surface-container-low text-xs font-bold text-primary">' + esc(initials) + '</span>' : '<span class="text-xs font-bold text-primary">' + esc(initials) + '</span>') +
+                '</div>' +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="flex items-center gap-2 flex-wrap">' +
+                    '<span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-surface-container-low text-primary">' + esc(typeLabel) + '</span>' +
+                    (host ? '<span class="text-[11px] text-on-surface-variant truncate">' + esc(host) + '</span>' : '') +
+                  '</div>' +
+                  '<h2 class="text-base font-semibold text-on-surface mt-1 leading-snug">' + esc(r.title) + '</h2>' +
+                '</div>' +
+              '</div>' +
+              '<p class="text-sm text-on-surface-variant leading-relaxed flex-1 mb-0">' + esc(r.description || '') + '</p>' +
+              '<div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant/20 text-xs">' +
+                '<span class="text-on-surface-variant">' + esc(r.region || 'Online') + '</span>' +
+                (r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold">Open resource ↗</a>' : '') +
+              '</div>';
+            grid.appendChild(art);
+            added += 1;
+          });
+          if (added > 0) {
+            var allTab = document.querySelector('[data-res-tab="ALL"]');
+            if (allTab) allTab.textContent = 'All (' + grid.querySelectorAll('.res-card').length + ')';
+            applyFilters();
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</BaseLayout>

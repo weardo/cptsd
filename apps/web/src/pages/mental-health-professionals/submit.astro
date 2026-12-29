@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const SPEC_OPTIONS = [
+  ['CPTSD', 'Complex PTSD (CPTSD)'],
+  ['TRAUMA', 'Trauma-Informed Care'],
+  ['PTSD', 'PTSD'],
+  ['EMDR', 'EMDR'],
+  ['SOMATIC', 'Somatic / Body-Based'],
+  ['DBT', 'DBT'],
+  ['CBT', 'Trauma-Informed CBT'],
+  ['DISSOCIATIVE_DISORDERS', 'Dissociation'],
+  ['ANXIETY', 'Anxiety'],
+  ['DEPRESSION', 'Depression'],
+  ['FAMILY_THERAPY', 'Family & Enmeshment'],
+  ['LGBTQ_PLUS', 'Queer-Affirmative'],
+  ['DOMESTIC_VIOLENCE', 'Domestic Violence'],
+  ['SEXUAL_ABUSE', 'Abuse Recovery'],
+  ['GRIEF', 'Grief & Loss'],
+  ['WORKPLACE_STRESS', 'Burnout / Work Stress'],
+];
+
+const LANG_OPTIONS = ['English', 'Hindi', 'Marathi', 'Tamil', 'Telugu', 'Kannada', 'Malayalam', 'Bengali', 'Gujarati', 'Punjabi', 'Urdu'];
+---
+
+<BaseLayout
+  title="List Your Practice (Free) - Trauma-Informed Directory"
+  description="Submit a free, opt-in public listing as a trauma-informed therapist, psychologist, psychiatrist, or collective serving India on CPTSD.in."
+  canonicalPath="/mental-health-professionals/submit"
+>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div class="space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-0">
+        100% Free · Opt-In · Direct Links to Your Practice
+      </p>
+      <h1 class="text-3xl sm:text-4xl font-bold text-on-surface">
+        List your practice on CPTSD.in
+      </h1>
+      <p class="text-base text-on-surface-variant leading-relaxed mb-0">
+        We are building an accessible, non-commercial public directory of trauma-informed mental
+        health practitioners and collectives serving people in India. Zero listing fees, zero
+        commissions, and instant removal on request via{' '}
+        <a href="mailto:directory@cptsd.in" class="text-primary font-medium">directory@cptsd.in</a>.
+      </p>
+    </div>
+
+    <div id="pro-success" class="hidden rounded-2xl bg-secondary-container p-6 space-y-3 text-on-secondary-container">
+      <h2 class="text-xl font-bold">Thank you! Your listing has been submitted.</h2>
+      <p class="text-sm leading-relaxed mb-0">
+        Your profile is saved as a draft for a quick manual review (usually 2 to 3 days) before
+        going live. Need an edit or urgent change? Email{' '}
+        <a href="mailto:directory@cptsd.in" class="underline font-semibold">directory@cptsd.in</a>.
+      </p>
+      <a href="/mental-health-professionals" class="inline-block text-sm font-semibold underline pt-1">
+        ← Back to directory
+      </a>
+    </div>
+
+    <form id="pro-form" class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 space-y-6" style="box-shadow: var(--shadow-ambient)">
+      <!-- Honeypot -->
+      <input type="text" name="websiteHoneypot" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+      <div id="pro-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label class="block space-y-1.5 text-sm">
+          <span class="font-medium text-on-surface">Listing Type *</span>
+          <select name="type" required class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-on-surface">
+            <option value="INDIVIDUAL">Individual Practitioner</option>
+            <option value="CLINIC">Collective / Clinic</option>
+            <option value="NGO">NGO / Non-Profit</option>
+            <option value="HOSPITAL">Hospital</option>
+          </select>
+        </label>
+
+        <label class="block space-y-1.5 text-sm">
+          <span class="font-medium text-on-surface">Role / Designation</span>
+          <select name="designation" class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-on-surface">
+            <option value="PSYCHOTHERAPIST">Psychotherapist</option>
+            <option value="CLINICAL_PSYCHOLOGIST">Clinical Psychologist (RCI)</option>
+            <option value="PSYCHOLOGIST">Counselling Psychologist</option>
+            <option value="PSYCHIATRIST">Psychiatrist</option>
+            <option value="THERAPIST">Trauma Therapist</option>
+            <option value="COUNSELOR">Counsellor</option>
+            <option value="SOCIAL_WORKER">Psychiatric Social Worker</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="block space-y-1.5 text-sm">
+        <span class="font-medium text-on-surface">Your Name or Practice / Collective Name *</span>
+        <input type="text" name="name" required maxlength="120" placeholder="e.g. Dr. Aditi Rao or Safe Space Collective" class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-on-surface" />
+      </label>
+
+      <label class="block space-y-1.5 text-sm">
+        <span class="font-medium text-on-surface">About Your Approach to Complex Trauma * (min 30 chars)</span>
+        <textarea name="about" required rows="4" maxlength="2500" placeholder="Briefly describe your trauma-informed lens, modalities (e.g. IFS, EMDR, Somatic, relational), and who you typically work with." class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-on-surface"></textarea>
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <label class="block space-y-1.5 text-sm">
+          <span class="font-medium text-on-surface">Session Mode *</span>
+          <select name="modeOfDelivery" required class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-on-surface">
+            <option value="ONLINE">Online (All India)</option>
+            <option value="BOTH">Online &amp; In-Person</option>
+            <option value="OFFLINE">In-Person Only</option>
+          </select>
+        </label>
+        <label class="block space-y-1.5 text-sm">
+          <span class="font-medium text-on-surface">City</span>
+          <input type="text" name="city" maxlength="80" placeholder="e.g. Bengaluru, Mumbai" class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-on-surface" />
+        </label>
+        <label class="block space-y-1.5 text-sm">
+          <span class="font-medium text-on-surface">State</span>
+          <input type="text" name="state" maxlength="80" placeholder="e.g. Karnataka" class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-on-surface" />
+        </label>
+      </div>
+
+      <fieldset class="space-y-2.5">
+        <legend class="text-sm font-medium text-on-surface">Areas of Focus &amp; Modalities * (select at least one)</legend>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          {SPEC_OPTIONS.map(([val, label]) => (
+            <label class="flex items-center gap-2 text-xs text-on-surface bg-surface-container-low rounded-lg px-3 py-2 cursor-pointer">
+              <input type="checkbox" name="specializations" value={val} class="accent-primary" />
+              <span>{label}</span>
+            </label>
+          ))}
+        </div>
+        <input type="text" name="specializationOther" placeholder="Other modalities (comma-separated, e.g. IFS, Polyvagal, Narrative Therapy)" class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2 text-sm text-on-surface" />
+      </fieldset>
+
+      <fieldset class="space-y-2.5">
+        <legend class="text-sm font-medium text-on-surface">Languages Offered *</legend>
+        <div class="flex flex-wrap gap-2">
+          {LANG_OPTIONS.map((lang) => (
+            <label class="flex items-center gap-1.5 text-xs text-on-surface bg-surface-container-low rounded-full px-3 py-1.5 cursor-pointer">
+              <input type="checkbox" name="languages" value={lang} checked={lang === 'English'} class="accent-primary" />
+              <span>{lang}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label class="block space-y-1.5 text-sm">
+          <span class="font-medium text-on-surface">Highest Relevant Degree</span>
+          <input type="text" name="degree" placeholder="e.g. M.Phil Clinical Psychology / M.A. Counselling" class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-on-surface" />
+        </label>
+        <label class="block space-y-1.5 text-sm">
+          <span class="font-medium text-on-surface">RCI CRR / NMC Registration (if applicable)</span>
+          <input type="text" name="licenseNumber" placeholder="e.g. RCI CRR A12345" class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-on-surface" />
+        </label>
+        <label class="block space-y-1.5 text-sm">
+          <span class="font-medium text-on-surface">Approx. Session Fee (INR)</span>
+          <input type="number" name="sessionFeeAmount" min="0" max="100000" placeholder="e.g. 1500 (0 for pro bono)" class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-on-surface" />
+        </label>
+        <label class="block space-y-1.5 text-sm">
+          <span class="font-medium text-on-surface">Fee / Sliding-Scale Notes</span>
+          <input type="text" name="sessionFeeNotes" placeholder="e.g. Sliding scale ₹500 to ₹1,800 available" class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-on-surface" />
+        </label>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-sm font-medium text-on-surface mb-0">Public Contact Details * (at least one)</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input type="url" name="website" placeholder="Website or booking link (https://...)" class="rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-sm text-on-surface" />
+          <input type="email" name="email" placeholder="Public practice email" class="rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-sm text-on-surface" />
+          <input type="text" name="phone" placeholder="Public phone (optional)" class="rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-sm text-on-surface" />
+          <input type="text" name="whatsapp" placeholder="WhatsApp business number (optional)" class="rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-sm text-on-surface" />
+        </div>
+      </div>
+
+      <!-- Required Consents -->
+      <div class="rounded-xl bg-surface-container-low p-4 space-y-3 text-xs text-on-surface">
+        <label class="flex items-start gap-2.5 cursor-pointer">
+          <input type="checkbox" name="consentPublicListing" required class="mt-0.5 accent-primary" />
+          <span>I voluntarily request that the above information be published publicly on CPTSD.in so visitors can reach my practice directly, and I know I can request edits or removal anytime via directory@cptsd.in.</span>
+        </label>
+        <label class="flex items-start gap-2.5 cursor-pointer">
+          <input type="checkbox" name="consentCommunityDisclaimer" required class="mt-0.5 accent-primary" />
+          <span>I understand CPTSD.in is an independent, non-commercial community public resource (not a registered legal entity, clinic, or referral agency) operating with no legal, clinical, or fiduciary obligation.</span>
+        </label>
+      </div>
+
+      <button id="pro-submit-btn" type="submit" class="btn btn-primary w-full sm:w-auto">
+        Submit Free Listing →
+      </button>
+    </form>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('pro-form');
+      var errEl = document.getElementById('pro-error');
+      var okEl = document.getElementById('pro-success');
+      var btn = document.getElementById('pro-submit-btn');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (errEl) errEl.classList.add('hidden');
+        if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
+
+        var fd = new FormData(form);
+        var payload = {
+          type: fd.get('type'),
+          designation: fd.get('designation'),
+          name: fd.get('name'),
+          about: fd.get('about'),
+          modeOfDelivery: fd.get('modeOfDelivery'),
+          city: fd.get('city'),
+          state: fd.get('state'),
+          country: 'India',
+          specializations: fd.getAll('specializations'),
+          specializationOther: fd.get('specializationOther'),
+          languages: fd.getAll('languages'),
+          degree: fd.get('degree'),
+          licenseNumber: fd.get('licenseNumber'),
+          sessionFeeAmount: fd.get('sessionFeeAmount'),
+          sessionFeeNotes: fd.get('sessionFeeNotes'),
+          website: fd.get('website'),
+          email: fd.get('email'),
+          phone: fd.get('phone'),
+          whatsapp: fd.get('whatsapp'),
+          websiteHoneypot: fd.get('websiteHoneypot'),
+          consentPublicListing: fd.get('consentPublicListing') === 'on',
+          consentCommunityDisclaimer: fd.get('consentCommunityDisclaimer') === 'on',
+        };
+
+        fetch('/api/professionals/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+          .then(function (res) {
+            if (!res.ok) {
+              if (errEl) { errEl.textContent = res.data.error || 'Please check the required fields.'; errEl.classList.remove('hidden'); }
+              if (btn) { btn.disabled = false; btn.textContent = 'Submit Free Listing →'; }
+              return;
+            }
+            if (window.trackCptsdEvent) window.trackCptsdEvent('professional_listing_submitted', { location: 'submit' });
+            form.classList.add('hidden');
+            if (okEl) okEl.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          })
+          .catch(function () {
+            if (errEl) { errEl.textContent = 'Network error. Please try again shortly.'; errEl.classList.remove('hidden'); }
+            if (btn) { btn.disabled = false; btn.textContent = 'Submit Free Listing →'; }
+          });
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,21 @@
+{
+  "name": "cptsd-web",
+  "account_id": "a421da34a2fdcfdc51b69da454210e22",
+  "compatibility_date": "2025-11-01",
+  "main": "./worker.js",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "cptsd.in/*", "zone_name": "cptsd.in" },
+    { "pattern": "www.cptsd.in/*", "zone_name": "cptsd.in" }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/api/*", "/sitemap.xml"]
+  },
+  "vars": {
+    "CMS_ORIGIN": "https://cms.cptsd.in",
+    "SITE_URL": "https://cptsd.in"
+  }
+}

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Share Your Story Anonymously"
+  description="Submit an anonymous lived-experience story about navigating Complex PTSD or emotional neglect in India."
+  canonicalPath="/stories/submit"
+>
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+    <div class="space-y-2">
+      <h1 class="text-3xl sm:text-4xl font-bold text-on-surface">Share your story anonymously</h1>
+      <p class="text-base text-on-surface-variant leading-relaxed mb-0">
+        Please use a pseudonym and avoid real full names or identifying details of others. Every
+        story is reviewed gently before publishing.
+      </p>
+    </div>
+
+    <div id="story-success" class="hidden rounded-2xl bg-secondary-container p-6 text-on-secondary-container space-y-2">
+      <h2 class="text-xl font-bold">Thank you for sharing.</h2>
+      <p class="text-sm mb-0">Your story has been submitted for moderation review before publishing.</p>
+      <a href="/stories" class="inline-block text-sm font-semibold underline pt-1">← Back to stories</a>
+    </div>
+
+    <form id="story-form" class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 space-y-5" style="box-shadow: var(--shadow-ambient)">
+      <div id="story-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800"></div>
+
+      <label class="block space-y-1.5 text-sm">
+        <span class="font-medium text-on-surface">Pseudonym *</span>
+        <input type="text" name="pseudonym" required maxlength="80" placeholder="e.g. A., 26, Mumbai or Quiet Reader" class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-on-surface" />
+      </label>
+
+      <label class="block space-y-1.5 text-sm">
+        <span class="font-medium text-on-surface">Title (optional)</span>
+        <input type="text" name="title" maxlength="140" placeholder="A short title for your reflection" class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-on-surface" />
+      </label>
+
+      <label class="block space-y-1.5 text-sm">
+        <span class="font-medium text-on-surface">Your Story * (min 50 characters)</span>
+        <textarea name="body" required rows="7" minlength="50" maxlength="10000" placeholder="Share what helped you understand CPTSD, navigate Indian family dynamics, or find small moments of grounding..." class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 px-3.5 py-2.5 text-on-surface"></textarea>
+      </label>
+
+      <button id="story-btn" type="submit" class="btn btn-primary">Submit Story for Review →</button>
+    </form>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('story-form');
+      var err = document.getElementById('story-error');
+      var ok = document.getElementById('story-success');
+      var btn = document.getElementById('story-btn');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (err) err.classList.add('hidden');
+        if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
+        var fd = new FormData(form);
+        fetch('/api/stories', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            pseudonym: fd.get('pseudonym'),
+            title: fd.get('title'),
+            body: fd.get('body'),
+          }),
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+          .then(function (res) {
+            if (!res.ok) {
+              if (err) { err.textContent = res.data.error || 'Could not submit story.'; err.classList.remove('hidden'); }
+              if (btn) { btn.disabled = false; btn.textContent = 'Submit Story for Review →'; }
+              return;
+            }
+            if (window.trackCptsdEvent) window.trackCptsdEvent('story_submitted', { location: 'stories' });
+            form.classList.add('hidden');
+            if (ok) ok.classList.remove('hidden');
+          })
+          .catch(function () {
+            if (err) { err.textContent = 'Network error. Please try again.'; err.classList.remove('hidden'); }
+            if (btn) { btn.disabled = false; btn.textContent = 'Submit Story for Review →'; }
+          });
+      });
+    })();
+  </script>
+</BaseLayout>

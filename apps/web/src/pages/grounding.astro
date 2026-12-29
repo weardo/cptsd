@@ -1,0 +1,323 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const FLASHBACK_STEPS = [
+  {
+    title: '1. Name what is happening',
+    body: 'Say softly to yourself: "I am having an emotional flashback." The fear, shame, or helplessness feels real right now, and it belongs to memories of the past, not present danger.',
+  },
+  {
+    title: '2. Remind yourself of the present',
+    body: 'Look around the room. Notice the year, your current age, and one solid object near you. You are in an adult body with choices you did not have back then.',
+  },
+  {
+    title: '3. Unclench your body',
+    body: 'Drop your shoulders away from your ears, unclench your jaw, loosen your hands, and feel the weight of your feet resting on the floor or chair.',
+  },
+  {
+    title: '4. Slow down your exhale',
+    body: 'Breathe in gently for 4 counts and breathe out slowly for 6 counts. A longer exhale signals safety to your nervous system.',
+  },
+  {
+    title: '5. Shrink the inner critic',
+    body: 'Notice if a harsh voice is blaming you or predicting disaster. You do not need to solve your whole life in the next ten minutes.',
+  },
+  {
+    title: '6. Offer yourself basic comfort',
+    body: 'Drink a glass of water, wrap a blanket around your shoulders, step into a quieter room, or place a warm hand over your chest.',
+  },
+  {
+    title: '7. Remember this wave will pass',
+    body: 'Flashbacks feel permanent while you are inside them, yet every nervous-system wave crests and softens. Go one small step at a time.',
+  },
+];
+
+const SENSORY_STEPS = [
+  { count: 5, prompt: 'Notice 5 things you can see right now', examples: 'A shadow on the wall, a cup, a book spine, light through a window, the texture of fabric.' },
+  { count: 4, prompt: 'Notice 4 things you can physically feel', examples: 'Your feet on the ground, the chair supporting your back, cool air on your hands, your clothes.' },
+  { count: 3, prompt: 'Notice 3 sounds you can hear', examples: 'A fan humming, distant traffic, birds outside, your own breath.' },
+  { count: 2, prompt: 'Notice 2 things you can smell (or imagine two calming scents)', examples: 'Chai, rain, soap, fresh air, eucalyptus.' },
+  { count: 1, prompt: 'Notice 1 thing you can taste or one steady truth about this moment', examples: 'A sip of water, or simply: "Right now, in this minute, I am safe enough."' },
+];
+---
+
+<BaseLayout
+  title="2-Minute Grounding & Emotional Flashback Tool"
+  description="Free, private, browser-only grounding exercises for emotional flashbacks, 5-4-3-2-1 sensory orientation, and 4-4-6 calming breath."
+  canonicalPath="/grounding"
+>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div class="space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-0">
+        Private · Browser-Only · Zero Sign-Up
+      </p>
+      <h1 class="text-3xl sm:text-4xl font-bold text-on-surface">
+        Grounding &amp; Emotional Flashback Tool
+      </h1>
+      <p class="text-base text-on-surface-variant leading-relaxed mb-0">
+        Take a slow breath. Choose whichever anchor feels gentlest right now. Nothing you tap here
+        is recorded or sent anywhere.
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap gap-2">
+      <button type="button" data-gtab="flashback" class="px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer bg-primary text-white">
+        Emotional Flashback Steps
+      </button>
+      <button type="button" data-gtab="senses" class="px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer bg-surface-container-low text-on-surface-variant hover:bg-surface-variant">
+        5-4-3-2-1 Sensory Check
+      </button>
+      <button type="button" data-gtab="breathing" class="px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer bg-surface-container-low text-on-surface-variant hover:bg-surface-variant">
+        4-4-6 Calming Breath
+      </button>
+    </div>
+
+    <!-- Panel 1: Flashback Steps -->
+    <div id="gpanel-flashback" class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 space-y-6" style="box-shadow: var(--shadow-ambient)">
+      <div class="flex items-center justify-between text-xs text-on-surface-variant">
+        <span id="fb-counter">Step 1 of 7</span>
+        <div class="flex gap-1.5" id="fb-dots">
+          {FLASHBACK_STEPS.map((_, idx) => (
+            <button
+              type="button"
+              data-fb-dot={idx}
+              aria-label={`Go to step ${idx + 1}`}
+              class={`h-2 rounded-full transition-all cursor-pointer ${idx === 0 ? 'w-6 bg-primary' : 'w-2 bg-surface-container-high'}`}
+            ></button>
+          ))}
+        </div>
+      </div>
+
+      <div class="space-y-3 py-4">
+        <h2 id="fb-title" class="font-serif text-2xl font-bold text-on-surface">
+          {FLASHBACK_STEPS[0].title}
+        </h2>
+        <p id="fb-body" class="text-base sm:text-lg text-on-surface leading-relaxed mb-0">
+          {FLASHBACK_STEPS[0].body}
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <button
+          id="fb-prev"
+          type="button"
+          disabled
+          class="px-4 py-2 rounded-lg text-sm font-medium bg-surface-container-low text-on-surface hover:bg-surface-variant disabled:opacity-40 transition-colors cursor-pointer"
+        >
+          ← Previous
+        </button>
+        <button
+          id="fb-next"
+          type="button"
+          class="px-6 py-2 rounded-lg text-sm font-medium bg-gradient-to-r from-primary to-primary-container text-white hover:opacity-90 transition-opacity cursor-pointer"
+        >
+          Next step →
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel 2: 5-4-3-2-1 Sensory Check -->
+    <div id="gpanel-senses" class="hidden bg-surface-container-lowest rounded-2xl p-6 sm:p-8 space-y-4" style="box-shadow: var(--shadow-ambient)">
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif text-2xl font-bold text-on-surface">5-4-3-2-1 Present-Moment Anchor</h2>
+        <button id="sense-reset" type="button" class="hidden text-xs font-medium text-primary hover:text-primary-container cursor-pointer">
+          Reset
+        </button>
+      </div>
+      <p class="text-sm text-on-surface-variant mb-0">
+        Tap each step once you have gently noticed those sensations around you.
+      </p>
+      <div class="space-y-3 pt-2">
+        {SENSORY_STEPS.map((s) => (
+          <button
+            type="button"
+            data-sense={s.count}
+            class="sense-btn w-full text-left rounded-xl p-4 transition-colors flex items-start gap-4 bg-surface-container-low hover:bg-surface-variant text-on-surface cursor-pointer"
+          >
+            <span class="sense-badge shrink-0 h-8 w-8 rounded-full flex items-center justify-center text-sm font-bold bg-surface-container-lowest text-primary">
+              {s.count}
+            </span>
+            <div class="space-y-1">
+              <p class="sense-title font-semibold text-sm mb-0">{s.prompt}</p>
+              <p class="text-xs text-on-surface-variant leading-relaxed mb-0">{s.examples}</p>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Panel 3: 4-4-6 Calming Breath -->
+    <div id="gpanel-breathing" class="hidden bg-surface-container-lowest rounded-2xl p-8 text-center space-y-6" style="box-shadow: var(--shadow-ambient)">
+      <div class="space-y-2">
+        <h2 class="font-serif text-2xl font-bold text-on-surface">4-4-6 Longer-Exhale Breathing</h2>
+        <p class="text-sm text-on-surface-variant max-w-md mx-auto mb-0">
+          Inhale for 4 seconds, hold softly for 4 seconds, and exhale slowly for 6 seconds. If
+          holding your breath ever feels uncomfortable, simply skip the hold and breathe gently.
+        </p>
+      </div>
+
+      <div class="py-6 flex flex-col items-center justify-center">
+        <div
+          id="breath-circle"
+          class="h-44 w-44 rounded-full bg-surface-container-high flex flex-col items-center justify-center transition-transform duration-1000 ease-in-out scale-100"
+        >
+          <span id="breath-secs" class="text-3xl font-bold text-primary font-mono">4-4-6</span>
+          <span id="breath-phase" class="text-xs font-medium text-on-surface-variant mt-1 px-4">
+            Ready when you are
+          </span>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <button
+          id="breath-toggle"
+          type="button"
+          class="px-7 py-2.5 rounded-lg text-sm font-medium bg-gradient-to-r from-primary to-primary-container text-white hover:opacity-90 transition-opacity cursor-pointer"
+        >
+          Start Guided Breath
+        </button>
+      </div>
+    </div>
+
+    <!-- Crisis Footer Box -->
+    <div class="rounded-2xl bg-secondary-container/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <p class="text-sm text-on-secondary-container mb-0">
+        Still feeling overwhelmed or unsafe? You can call <strong>Tele-MANAS (14416)</strong> free
+        24x7 anywhere in India.
+      </p>
+      <a href="/find-help#helplines" class="text-sm font-semibold text-on-secondary-container underline shrink-0">
+        All Indian helplines →
+      </a>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ FLASHBACK_STEPS }}>
+    (function () {
+      // Tabs
+      document.querySelectorAll('[data-gtab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-gtab');
+          document.querySelectorAll('[data-gtab]').forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer bg-primary text-white'
+              : 'px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer bg-surface-container-low text-on-surface-variant hover:bg-surface-variant';
+          });
+          ['flashback', 'senses', 'breathing'].forEach(function (id) {
+            var panel = document.getElementById('gpanel-' + id);
+            if (panel) panel.classList.toggle('hidden', id !== target);
+          });
+          if (window.trackCptsdEvent) window.trackCptsdEvent('grounding_tab_' + target, { location: 'grounding' });
+        });
+      });
+
+      // Flashback stepper
+      var stepIdx = 0;
+      var fbCounter = document.getElementById('fb-counter');
+      var fbTitle = document.getElementById('fb-title');
+      var fbBody = document.getElementById('fb-body');
+      var fbPrev = document.getElementById('fb-prev');
+      var fbNext = document.getElementById('fb-next');
+
+      function renderStep() {
+        var s = FLASHBACK_STEPS[stepIdx];
+        if (fbCounter) fbCounter.textContent = 'Step ' + (stepIdx + 1) + ' of ' + FLASHBACK_STEPS.length;
+        if (fbTitle) fbTitle.textContent = s.title;
+        if (fbBody) fbBody.textContent = s.body;
+        if (fbPrev) fbPrev.disabled = stepIdx === 0;
+        if (fbNext) fbNext.textContent = stepIdx < FLASHBACK_STEPS.length - 1 ? 'Next step →' : 'Start again';
+        document.querySelectorAll('[data-fb-dot]').forEach(function (d) {
+          var i = Number(d.getAttribute('data-fb-dot'));
+          d.className = 'h-2 rounded-full transition-all cursor-pointer ' + (i === stepIdx ? 'w-6 bg-primary' : 'w-2 bg-surface-container-high');
+        });
+      }
+      if (fbPrev) fbPrev.addEventListener('click', function () { stepIdx = Math.max(0, stepIdx - 1); renderStep(); });
+      if (fbNext) fbNext.addEventListener('click', function () {
+        stepIdx = stepIdx < FLASHBACK_STEPS.length - 1 ? stepIdx + 1 : 0;
+        renderStep();
+      });
+      document.querySelectorAll('[data-fb-dot]').forEach(function (d) {
+        d.addEventListener('click', function () { stepIdx = Number(d.getAttribute('data-fb-dot')); renderStep(); });
+      });
+
+      // Sensory check
+      var checked = new Set();
+      var senseReset = document.getElementById('sense-reset');
+      function renderSenses() {
+        document.querySelectorAll('.sense-btn').forEach(function (btn) {
+          var n = Number(btn.getAttribute('data-sense'));
+          var done = checked.has(n);
+          btn.className = 'sense-btn w-full text-left rounded-xl p-4 transition-colors flex items-start gap-4 cursor-pointer ' +
+            (done ? 'bg-surface-container-high text-on-surface' : 'bg-surface-container-low hover:bg-surface-variant text-on-surface');
+          var badge = btn.querySelector('.sense-badge');
+          var title = btn.querySelector('.sense-title');
+          if (badge) {
+            badge.textContent = done ? '✓' : String(n);
+            badge.className = 'sense-badge shrink-0 h-8 w-8 rounded-full flex items-center justify-center text-sm font-bold ' +
+              (done ? 'bg-primary text-white' : 'bg-surface-container-lowest text-primary');
+          }
+          if (title) {
+            title.classList.toggle('line-through', done);
+            title.classList.toggle('opacity-75', done);
+          }
+        });
+        if (senseReset) senseReset.classList.toggle('hidden', checked.size === 0);
+      }
+      document.querySelectorAll('.sense-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var n = Number(btn.getAttribute('data-sense'));
+          if (checked.has(n)) checked.delete(n); else checked.add(n);
+          renderSenses();
+        });
+      });
+      if (senseReset) senseReset.addEventListener('click', function () { checked.clear(); renderSenses(); });
+
+      // 4-4-6 Breathing
+      var phases = [
+        { label: 'Breathe in gently', seconds: 4, scale: 'scale-110' },
+        { label: 'Hold softly', seconds: 4, scale: 'scale-110' },
+        { label: 'Breathe out slowly', seconds: 6, scale: 'scale-90' },
+      ];
+      var bActive = false, pIdx = 0, secs = 4, bTimer = null;
+      var bCircle = document.getElementById('breath-circle');
+      var bSecs = document.getElementById('breath-secs');
+      var bPhase = document.getElementById('breath-phase');
+      var bBtn = document.getElementById('breath-toggle');
+
+      function renderBreath() {
+        if (!bActive) {
+          if (bSecs) bSecs.textContent = '4-4-6';
+          if (bPhase) bPhase.textContent = 'Ready when you are';
+          if (bCircle) bCircle.className = 'h-44 w-44 rounded-full bg-surface-container-high flex flex-col items-center justify-center transition-transform duration-1000 ease-in-out scale-100';
+          if (bBtn) bBtn.textContent = 'Start Guided Breath';
+          return;
+        }
+        var p = phases[pIdx];
+        if (bSecs) bSecs.textContent = secs + 's';
+        if (bPhase) bPhase.textContent = p.label;
+        if (bCircle) bCircle.className = 'h-44 w-44 rounded-full bg-surface-container-high flex flex-col items-center justify-center transition-transform duration-1000 ease-in-out ' + p.scale;
+        if (bBtn) bBtn.textContent = 'Pause';
+      }
+
+      if (bBtn) {
+        bBtn.addEventListener('click', function () {
+          bActive = !bActive;
+          if (bTimer) { clearInterval(bTimer); bTimer = null; }
+          if (bActive) {
+            pIdx = 0; secs = phases[0].seconds;
+            if (window.trackCptsdEvent) window.trackCptsdEvent('grounding_breathing_start', { location: 'grounding' });
+            renderBreath();
+            bTimer = setInterval(function () {
+              if (secs > 1) secs -= 1;
+              else { pIdx = (pIdx + 1) % phases.length; secs = phases[pIdx].seconds; }
+              renderBreath();
+            }, 1000);
+          } else {
+            renderBreath();
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

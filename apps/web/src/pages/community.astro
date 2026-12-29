@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EntityLogo from '../components/EntityLogo.astro';
+import { CURATED_PUBLIC_RESOURCES } from '../lib/resources';
+
+const COMMUNITIES = CURATED_PUBLIC_RESOURCES.filter((r) => r.type === 'COMMUNITY');
+---
+
+<BaseLayout
+  title="Community & Peer Spaces - CPTSD.in"
+  description="Read anonymous Indian lived-experience stories, share your own reflection, and explore moderated online peer communities for Complex PTSD."
+  canonicalPath="/community"
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    <div class="space-y-3">
+      <h1 class="text-4xl font-bold text-on-surface">Community</h1>
+      <p class="text-lg text-on-surface-variant leading-relaxed mb-0">
+        Complex trauma thrives in secrecy and isolation. Hearing that others recognise the exact
+        same patterns can soften years of shame.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-surface-container-lowest rounded-2xl p-7 space-y-4" style="box-shadow: var(--shadow-ambient)">
+        <h2 class="text-2xl font-bold text-on-surface">Read Community Stories</h2>
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+          Anonymised reflections from people navigating emotional neglect, family enmeshment, and
+          healing in India.
+        </p>
+        <a href="/stories" class="btn btn-secondary inline-flex">Browse stories →</a>
+      </div>
+
+      <div class="bg-surface-container-lowest rounded-2xl p-7 space-y-4" style="box-shadow: var(--shadow-ambient)">
+        <h2 class="text-2xl font-bold text-on-surface">Share Your Own Reflection</h2>
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+          Write anonymously under a pseudonym. Every submission is gently moderated before
+          publishing.
+        </p>
+        <a href="/stories/submit" class="btn btn-primary inline-flex">Share your story →</a>
+      </div>
+    </div>
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-on-surface">Online Peer Communities</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {COMMUNITIES.map((c) => (
+          <a
+            href={c.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-surface-container-lowest rounded-2xl p-5 flex items-start gap-4 no-underline hover:bg-surface-variant transition-colors"
+            style="box-shadow: var(--shadow-ambient)"
+          >
+            <EntityLogo name={c.title} url={c.url} />
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <h3 class="text-base font-semibold text-on-surface">{c.title}</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed mb-0">{c.description}</p>
+              <p class="text-xs font-semibold text-primary pt-1 mb-0">Visit community ↗</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { VISUAL_GUIDES } from '../lib/visualGuides';
+---
+
+<BaseLayout
+  title="Learn About CPTSD - Visual Guides & Psychoeducation"
+  description="Clinically grounded visual storytelling guides and plain-language articles on WHO ICD-11 Complex PTSD, emotional flashbacks, Judith Herman's 3-phase recovery, and the 4F responses in India."
+  canonicalPath="/learn"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+    <div class="max-w-3xl space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-0">
+        Visual Psychoeducation Library
+      </p>
+      <h1 class="text-4xl font-bold text-on-surface">Learn about Complex PTSD</h1>
+      <p class="text-lg text-on-surface-variant leading-relaxed mb-0">
+        Evidence-based, diagram-led guides designed to explain complex trauma clearly without
+        overwhelming walls of jargon. Read at your own pace.
+      </p>
+    </div>
+
+    <!-- 5 Visual Storytelling Guides -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-2xl font-bold text-on-surface">Illustrated Visual Guides</h2>
+        <span class="text-xs font-medium px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container">
+          WHO ICD-11 · Judith Herman · Dan Siegel
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {VISUAL_GUIDES.map((guide, i) => (
+          <a
+            href={`/learn/guides/${guide.slug}`}
+            class={`bg-surface-container-lowest rounded-2xl p-6 flex flex-col no-underline hover:bg-surface-variant transition-colors ${i === 0 ? 'md:col-span-2 lg:col-span-2 border border-primary/20' : ''}`}
+            style="box-shadow: var(--shadow-ambient)"
+          >
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container">
+                {guide.category}
+              </span>
+              <span class="text-xs text-on-surface-variant">{guide.readingTime}</span>
+            </div>
+            <h3 class="text-xl font-semibold text-on-surface mb-2">{guide.title}</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed flex-1 mb-4">
+              {guide.summary}
+            </p>
+            <span class="text-primary font-semibold text-sm">Open illustrated guide →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Live CMS Learn Sections & Articles -->
+    <section id="cms-learn-container" class="hidden space-y-8">
+      <h2 class="text-2xl font-bold text-on-surface">More Learning Articles</h2>
+      <div id="cms-learn-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      fetch('/api/cms/content')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.articles) || data.articles.length === 0) return;
+          var container = document.getElementById('cms-learn-container');
+          var grid = document.getElementById('cms-learn-grid');
+          if (!container || !grid) return;
+          grid.innerHTML = data.articles.map(function (a) {
+            var href = (a.isLearnResource ? '/learn/' : '/blog/') + encodeURIComponent(a.slug);
+            var ex = a.excerpt || String(a.content || '').replace(/[#*_`[\]()]/g, '').slice(0, 150) + '...';
+            return '<a href="' + href + '" class="bg-surface-container-lowest rounded-xl p-6 flex flex-col no-underline hover:bg-surface-variant transition-colors" style="box-shadow: var(--shadow-ambient)">' +
+              '<h3 class="text-lg font-semibold text-on-surface mb-2">' + esc(a.title) + '</h3>' +
+              '<p class="text-sm text-on-surface-variant leading-relaxed flex-1 mb-4">' + esc(ex) + '</p>' +
+              '<span class="text-primary font-medium text-sm">Read article →</span></a>';
+          }).join('');
+          container.classList.remove('hidden');
+        })
+        .catch(function () {});
+    })();
+  </script>
+</BaseLayout>

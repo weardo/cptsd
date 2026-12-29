@@ -1,0 +1,420 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSanctuary from '../components/HeroSanctuary.astro';
+import TraumaVisualSection from '../components/TraumaVisualSection.astro';
+import { VISUAL_GUIDES } from '../lib/visualGuides';
+
+const HOME_FAQS = [
+  {
+    q: 'What is Complex PTSD (CPTSD) and how is it different from PTSD?',
+    a: 'PTSD often develops after a single traumatic event. Complex PTSD (recognised in WHO ICD-11) develops after prolonged, repeated, or relational trauma such as chronic childhood emotional neglect, domestic abuse, or unsafe family environments. Along with flashbacks and hypervigilance, CPTSD includes emotional flashbacks, persistent shame, a harsh inner critic, and difficulty trusting others.',
+  },
+  {
+    q: 'Are there free 24x7 mental health helplines in India?',
+    a: 'Yes. Tele-MANAS (14416 or 1800-89-14416) and KIRAN (1800-599-0019) are free, 24x7 Government of India helplines available in multiple Indian languages. iCall by TISS Mumbai (9152987821, Mon to Sat 10 AM to 8 PM IST) and Vandrevala Foundation (+91-9999-666-555, 24x7) also offer confidential support.',
+  },
+  {
+    q: 'How do I find a trauma-informed therapist in India?',
+    a: 'Look for practitioners who explicitly work with relational or childhood trauma and modalities like EMDR, IFS (Internal Family Systems), Somatic Experiencing, or trauma-informed DBT/CBT. On CPTSD.in/find-help you can explore sliding-scale Indian collectives like The Alternative Story, iCall crowdsourced lists, TheMindClan, public hospitals like NIMHANS and IHBAS, and our 8-question first-call checklist.',
+  },
+  {
+    q: 'What is the difference between a Clinical Psychologist, Counselling Psychologist, and Psychiatrist in India?',
+    a: 'A Clinical Psychologist holds an M.Phil or Psy.D with an RCI (Rehabilitation Council of India) CRR licence and can diagnose and provide therapy. A Counselling Psychologist holds a Masters in Psychology and offers talk or trauma-informed therapy. A Psychiatrist is an MBBS + MD/DPM medical doctor who can diagnose and prescribe medication.',
+  },
+  {
+    q: 'Is CPTSD.in a clinic, paid platform, or registered organisation?',
+    a: 'No. CPTSD.in is an independent, volunteer-run, non-commercial community resource with zero ads, zero paywalls, and no legal or clinical obligation. We do not diagnose or provide emergency care; we share accessible psychoeducation, grounding tools, and verified public support options.',
+  },
+];
+
+const CURATED_PATHWAYS = [
+  {
+    href: '/grounding',
+    badge: 'Immediate Relief',
+    title: '2-Minute Grounding & Flashback Tool',
+    description:
+      'Private, browser-only Emotional Flashback Steps, 5-4-3-2-1 sensory orientation, and 4-4-6 calming breath.',
+    cta: 'Open grounding tool →',
+  },
+  {
+    href: '/learn/guides/the-cptsd-journey',
+    badge: 'Visual Story Map',
+    title: 'The Complex PTSD Journey at a Glance',
+    description:
+      'Illustrated 5-stage map from early survival wiring to paced therapy and ongoing non-linear healing.',
+    cta: 'See visual journey →',
+  },
+  {
+    href: '/find-help',
+    badge: 'India Support',
+    title: 'Helplines, Hospitals & Sliding-Scale Collectives',
+    description:
+      '8 Indian helplines, NIMHANS & IHBAS details, pay-what-you-can collectives like The Alternative Story, and verified directories.',
+    cta: 'Explore Find Help →',
+  },
+  {
+    href: '/find-help#choosing-a-therapist',
+    badge: 'Therapy Navigation',
+    title: 'How to Choose a Trauma-Informed Therapist in India',
+    description:
+      'Decode RCI CRR numbers, understand EMDR / IFS / Somatic modalities, and copy our 8-question first-call checklist.',
+    cta: 'Read therapy guide →',
+  },
+  {
+    href: '/resources',
+    badge: '40+ Verified Resources',
+    title: 'CPTSD Books, Clinical Sources & Peer Communities',
+    description:
+      'Searchable library of WHO ICD-11, UK Trauma Council, Blue Knot, Pete Walker, Lindsay Gibson, and Indian peer spaces.',
+    cta: 'Browse resources →',
+  },
+  {
+    href: '/mental-health-professionals/submit',
+    badge: 'For Practitioners',
+    title: 'Are You a Trauma-Informed Therapist in India?',
+    description:
+      'Add a 100% free public listing to our community directory with direct links to your own website, booking page, or email.',
+    cta: 'List your practice (Free) →',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://cptsd.in/#website',
+      url: 'https://cptsd.in/',
+      name: 'CPTSD.in',
+      description:
+        'Independent Indian community awareness and resource platform for Complex PTSD (CPTSD), childhood emotional neglect, grounding tools, and trauma-informed mental health support in India.',
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://cptsd.in/#organization',
+      name: 'CPTSD.in',
+      url: 'https://cptsd.in/',
+      email: 'hello@cptsd.in',
+      logo: 'https://cptsd.in/logo-final.svg',
+      areaServed: 'IN',
+      description:
+        'Volunteer-run, non-commercial Indian community awareness project sharing psychoeducation, grounding tools, and public mental health directories for Complex PTSD.',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: HOME_FAQS.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="CPTSD.in - Complex Trauma, Emotional Neglect & Mental Health Support in India"
+  description="Independent Indian community awareness platform for Complex PTSD (CPTSD). Explore clinically grounded visual guides, 2-minute grounding tools, 8 verified Indian helplines, and trauma-informed therapy pathways."
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <!-- Hero Section -->
+  <section class="bg-surface-container-low py-10 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-7">
+          <p class="inline-flex items-center gap-2 rounded-full bg-surface-container-lowest px-3.5 py-1 text-xs font-medium text-primary mb-4">
+            <span class="h-2 w-2 rounded-full bg-on-secondary-container"></span>
+            Free, anonymous Indian CPTSD resource
+          </p>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-on-surface mb-5">
+            Complex trauma, emotional neglect, and CPTSD in an Indian context.
+          </h1>
+          <p class="text-lg sm:text-xl text-on-surface leading-relaxed mb-3">
+            CPTSD.in is a calm, volunteer-run space for people who grew up with long-term stress,
+            emotional neglect, or unsafe relationships and are now trying to make sense of what
+            happened.
+          </p>
+          <p class="text-base sm:text-lg text-on-surface-variant leading-relaxed mb-8">
+            No ads, no sign-ups, and no clinical jargon. We share grounded psychoeducation, free
+            self-regulation tools, Indian helplines, and trauma-informed therapy pathways.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="/start-here" class="btn btn-primary">Start here</a>
+            <a href="/find-help" class="btn btn-secondary">Find help in India</a>
+            <a href="/grounding" class="btn btn-tertiary">Try 2-min grounding →</a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <HeroSanctuary />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Human Trust Strip -->
+  <section class="bg-surface py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {[
+          { title: '100% Free & Private', sub: 'No account needed, zero ads' },
+          { title: '8 Indian Helplines', sub: 'Tele-MANAS, KIRAN, iCall & more' },
+          { title: '5 Visual Guides', sub: 'WHO ICD-11, 3-Phase & 4F maps' },
+          { title: 'Community Run', sub: 'Independent & non-commercial' },
+        ].map((item) => (
+          <div class="rounded-xl bg-surface-container-low px-4 py-3.5">
+            <p class="text-sm font-semibold text-on-surface mb-0.5">{item.title}</p>
+            <p class="text-xs text-on-surface-variant mb-0">{item.sub}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Practical Support Pathways -->
+  <section class="bg-surface py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-3xl font-bold text-on-surface">
+            Practical support &amp; pathways for your pace
+          </h2>
+          <p class="text-on-surface-variant mt-2 mb-0 max-w-2xl">
+            Everything on CPTSD.in is organised so you can take one small step without feeling
+            overwhelmed.
+          </p>
+        </div>
+        <a href="/resources" class="text-primary hover:text-primary-container font-medium text-sm shrink-0">
+          View full 40+ library →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {CURATED_PATHWAYS.map((card) => (
+          <a
+            href={card.href}
+            class="bg-surface-container-lowest rounded-xl p-6 flex flex-col no-underline hover:bg-surface-variant transition-colors"
+            style="box-shadow: var(--shadow-ambient)"
+          >
+            <div class="mb-3">
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-surface-container-low text-primary">
+                {card.badge}
+              </span>
+            </div>
+            <h3 class="text-lg font-semibold text-on-surface mb-2">{card.title}</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed flex-1 mb-4">
+              {card.description}
+            </p>
+            <span class="text-primary font-medium text-sm">{card.cta}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Window of Tolerance, 4F & Reflections -->
+  <TraumaVisualSection />
+
+  <!-- Visual Storytelling Guides Strip -->
+  <section class="bg-surface py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-1">
+            Visual Psychoeducation
+          </p>
+          <h2 class="text-3xl font-bold text-on-surface">
+            Illustrated guides to understand CPTSD clearly
+          </h2>
+        </div>
+        <a href="/learn" class="text-primary hover:text-primary-container font-medium text-sm shrink-0">
+          Explore all visual guides →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {VISUAL_GUIDES.slice(0, 3).map((guide) => (
+          <a
+            href={`/learn/guides/${guide.slug}`}
+            class="bg-surface-container-lowest rounded-xl p-6 flex flex-col no-underline hover:bg-surface-variant transition-colors"
+            style="box-shadow: var(--shadow-ambient)"
+          >
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container">
+                {guide.category}
+              </span>
+              <span class="text-xs text-on-surface-variant">{guide.readingTime}</span>
+            </div>
+            <h3 class="text-lg font-semibold text-on-surface mb-2">{guide.shortTitle}</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed flex-1 mb-4">
+              {guide.summary}
+            </p>
+            <span class="text-primary font-medium text-sm">Read visual guide →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Live CMS Reading (populated cleanly from /api/cms/content) -->
+  <section id="cms-articles-section" class="hidden bg-surface-container-low py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between gap-4 mb-8">
+        <h2 class="text-3xl font-bold text-on-surface">Latest reading from CPTSD.in</h2>
+        <a href="/blog" class="text-primary hover:text-primary-container font-medium text-sm">
+          All articles →
+        </a>
+      </div>
+      <div id="cms-articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Human Connection / Founder Note -->
+  <section class="bg-surface py-14">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-surface-container-lowest rounded-2xl p-7 sm:p-10 space-y-4" style="box-shadow: var(--shadow-ambient)">
+        <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-0">
+          A note from the people building CPTSD.in
+        </p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-on-surface">
+          Built so you do not have to piece this together alone at 2 AM.
+        </h2>
+        <p class="text-on-surface-variant leading-relaxed">
+          Most online writing about Complex PTSD assumes Western family norms, US insurance, and
+          easy access to trauma specialists. CPTSD.in started as an independent, non-commercial
+          Indian community project to gather plain-language explanations, free grounding tools,
+          verified Indian helplines, and consent-based therapist listings in one quiet place.
+        </p>
+        <p class="text-sm text-on-surface-variant leading-relaxed mb-0">
+          There are no investors, no sponsored placements, and no paywalls here. If you spot an
+          outdated helpline, want to suggest a trusted resource, or are a trauma-informed
+          practitioner who wants to be listed for free, write to{' '}
+          <a href="mailto:hello@cptsd.in" class="text-primary font-medium">hello@cptsd.in</a>{' '}
+          or{' '}
+          <a href="mailto:directory@cptsd.in" class="text-primary font-medium">directory@cptsd.in</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- From the community -->
+  <section class="bg-surface-container-low py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="text-3xl font-bold text-on-surface">From the community</h2>
+        <a href="/stories" class="text-primary hover:text-primary-container font-medium text-sm">
+          Explore stories →
+        </a>
+      </div>
+
+      <div id="cms-stories-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          {
+            pseudonym: 'R., 27, Pune',
+            title: 'When everything looked fine from the outside',
+            excerpt:
+              'For years I told myself I had no right to feel broken because my parents paid for my college and never missed a fee. Naming emotional neglect in therapy was the first time my constant dread made sense.',
+          },
+          {
+            pseudonym: 'M., 31, Bengaluru',
+            title: 'Unlearning the "good child" fawn response at work',
+            excerpt:
+              'Every email from a manager felt like I was about to get shouted at like I did at age ten. Learning what an emotional flashback is helped me pause before saying yes to everything out of fear.',
+          },
+          {
+            pseudonym: 'A., 24, Delhi',
+            title: 'Setting one small boundary without cutting everyone off',
+            excerpt:
+              'I used to think healing meant dramatic confrontation. For me it started quietly: not answering guilt-tripping calls at midnight, breathing through the shame wave, and talking to someone trauma-informed.',
+          },
+        ].map((sample) => (
+          <div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col" style="box-shadow: var(--shadow-ambient)">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-primary mb-2">
+              Anonymised Indian Reflection
+            </span>
+            <h3 class="text-lg font-semibold text-on-surface mb-2">{sample.title}</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed flex-1 mb-4">
+              "{sample.excerpt}"
+            </p>
+            <p class="text-xs font-medium text-on-surface-variant mb-0">{sample.pseudonym}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-surface-container-lowest rounded-xl p-6" style="box-shadow: var(--shadow-ambient)">
+        <p class="text-sm text-on-surface mb-0 max-w-2xl">
+          Shared experiences help break isolation and shame. You can share your own story
+          anonymously under a pseudonym whenever you feel ready.
+        </p>
+        <a href="/stories/submit" class="btn btn-primary shrink-0">Share your story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="bg-surface py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div>
+        <h2 class="text-3xl font-bold text-on-surface">
+          Frequently asked questions about CPTSD in India
+        </h2>
+        <p class="text-on-surface-variant mt-2 mb-0">
+          Clear, plain-language answers to common questions from visitors across India.
+        </p>
+      </div>
+      <div class="space-y-3">
+        {HOME_FAQS.map((item) => (
+          <details class="group bg-surface-container-lowest rounded-xl p-5" style="box-shadow: var(--shadow-ambient)">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-4 font-semibold text-on-surface">
+              <span>{item.q}</span>
+              <span class="text-primary text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="text-sm text-on-surface-variant leading-relaxed mt-3 mb-0">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      fetch('/api/cms/content')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data) return;
+          if (Array.isArray(data.articles) && data.articles.length > 0) {
+            var sec = document.getElementById('cms-articles-section');
+            var grid = document.getElementById('cms-articles-grid');
+            if (sec && grid) {
+              grid.innerHTML = data.articles.slice(0, 3).map(function (a) {
+                var href = (a.isLearnResource ? '/learn/' : '/blog/') + encodeURIComponent(a.slug);
+                var excerpt = a.excerpt || String(a.content || '').replace(/[#*_`[\]()]/g, '').slice(0, 150) + '...';
+                return '<a href="' + href + '" class="bg-surface-container-lowest rounded-xl p-6 flex flex-col no-underline hover:bg-surface-variant transition-colors" style="box-shadow: var(--shadow-ambient)">' +
+                  '<h3 class="text-lg font-semibold text-on-surface mb-2">' + esc(a.title) + '</h3>' +
+                  '<p class="text-sm text-on-surface-variant leading-relaxed flex-1 mb-4">' + esc(excerpt) + '</p>' +
+                  '<span class="text-primary font-medium text-sm">Read article →</span></a>';
+              }).join('');
+              sec.classList.remove('hidden');
+            }
+          }
+          if (Array.isArray(data.stories) && data.stories.length > 0) {
+            var sGrid = document.getElementById('cms-stories-grid');
+            if (sGrid) {
+              sGrid.innerHTML = data.stories.slice(0, 3).map(function (st) {
+                return '<a href="/stories/' + encodeURIComponent(st.id) + '" class="bg-surface-container-lowest rounded-xl p-6 flex flex-col no-underline hover:bg-surface-variant transition-colors" style="box-shadow: var(--shadow-ambient)">' +
+                  '<span class="text-[11px] font-medium uppercase tracking-wider text-primary mb-2">Community Story</span>' +
+                  '<h3 class="text-lg font-semibold text-on-surface mb-2">' + esc(st.title || 'Community Story') + '</h3>' +
+                  '<p class="text-sm text-on-surface-variant leading-relaxed flex-1 mb-4">' + esc(String(st.body || '').slice(0, 170)) + '...</p>' +
+                  '<p class="text-xs font-medium text-on-surface-variant mb-0">By ' + esc(st.pseudonym) + '</p></a>';
+              }).join('');
+            }
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</BaseLayout>

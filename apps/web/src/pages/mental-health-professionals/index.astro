@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntityLogo from '../../components/EntityLogo.astro';
+import { DIRECTORIES_AND_HOSPITALS } from '../../lib/resources';
+---
+
+<BaseLayout
+  title="Trauma-Informed Mental Health Professionals Directory (India)"
+  description="Browse opt-in trauma-informed therapists, psychologists, psychiatrists, and mental health collectives in India. Filter by city, language, trauma modality, online/offline mode, and fee range."
+  canonicalPath="/mental-health-professionals"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="max-w-3xl space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-0">
+          Consent-Based Community Directory
+        </p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-on-surface">
+          Trauma-Informed Mental Health Professionals in India
+        </h1>
+        <p class="text-base text-on-surface-variant leading-relaxed mb-0">
+          Opt-in public listings of therapists, counsellors, clinical psychologists, psychiatrists,
+          and collectives serving people navigating Complex PTSD and childhood trauma in India.
+        </p>
+      </div>
+      <a href="/mental-health-professionals/submit" class="btn btn-primary shrink-0">
+        List your practice (Free) →
+      </a>
+    </div>
+
+    <!-- Disclaimer + Transparency Strip -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7 rounded-2xl bg-surface-container-high p-5 text-sm text-on-surface leading-relaxed">
+        <strong>Informational directory, not a medical endorsement:</strong> CPTSD.in is an
+        independent, non-commercial community resource (not a registered legal entity, clinic, or
+        referral agency). Listings are submitted voluntarily with zero fees or commissions. Always
+        confirm credentials (such as RCI CRR registration for Clinical Psychologists) and fit
+        directly with the practitioner before starting care.
+      </div>
+      <div class="lg:col-span-5 rounded-2xl bg-secondary-container/60 p-5 text-sm text-on-secondary-container space-y-1.5">
+        <p class="font-semibold mb-0">3 quick questions for your first 15-min call:</p>
+        <ul class="list-disc pl-5 text-xs space-y-1 mb-0">
+          <li>Have you worked with Complex PTSD or childhood emotional neglect?</li>
+          <li>How do you pace sessions if emotional flashbacks or freeze come up?</li>
+          <li>What is your training, registration, and fee / sliding-scale policy?</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="bg-surface-container-low rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <input
+        id="pro-search"
+        type="search"
+        placeholder="Search name, city, modality..."
+        class="rounded-xl bg-surface-container-lowest border border-outline-variant/40 px-3.5 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
+      />
+      <select id="pro-mode" class="rounded-xl bg-surface-container-lowest border border-outline-variant/40 px-3 py-2 text-sm text-on-surface">
+        <option value="">All session modes</option>
+        <option value="ONLINE">Online</option>
+        <option value="OFFLINE">In-person</option>
+        <option value="BOTH">Online &amp; In-person</option>
+      </select>
+      <select id="pro-spec" class="rounded-xl bg-surface-container-lowest border border-outline-variant/40 px-3 py-2 text-sm text-on-surface">
+        <option value="">All modalities / focus</option>
+        <option value="CPTSD">CPTSD</option>
+        <option value="TRAUMA">Trauma</option>
+        <option value="EMDR">EMDR</option>
+        <option value="SOMATIC">Somatic</option>
+        <option value="DBT">DBT</option>
+        <option value="CBT">CBT</option>
+        <option value="LGBTQ_PLUS">Queer-Affirmative</option>
+      </select>
+      <select id="pro-lang" class="rounded-xl bg-surface-container-lowest border border-outline-variant/40 px-3 py-2 text-sm text-on-surface">
+        <option value="">All languages</option>
+        <option value="English">English</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Marathi">Marathi</option>
+        <option value="Tamil">Tamil</option>
+        <option value="Telugu">Telugu</option>
+        <option value="Kannada">Kannada</option>
+        <option value="Malayalam">Malayalam</option>
+        <option value="Bengali">Bengali</option>
+        <option value="Gujarati">Gujarati</option>
+      </select>
+      <select id="pro-fee" class="rounded-xl bg-surface-container-lowest border border-outline-variant/40 px-3 py-2 text-sm text-on-surface">
+        <option value="">Any fee range</option>
+        <option value="low">Up to ₹1,000 / Sliding scale</option>
+        <option value="mid">₹1,001 to ₹2,000</option>
+        <option value="high">Above ₹2,000</option>
+      </select>
+    </div>
+
+    <!-- Live Professionals Grid -->
+    <div id="pro-status" class="text-sm text-on-surface-variant">Loading community listings...</div>
+    <div id="pro-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+    <!-- Fallback / Verified Indian Collectives (Always visible below with EntityLogo) -->
+    <section class="pt-6 space-y-5 border-t border-outline-variant/25">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="text-2xl font-bold text-on-surface">
+            Established Indian directories, collectives &amp; public hospitals
+          </h2>
+          <p class="text-sm text-on-surface-variant mb-0">
+            Recognised Indian organisations where you can search additional vetted trauma-informed
+            therapists and affordable care today.
+          </p>
+        </div>
+        <a href="/find-help#choosing-a-therapist" class="text-sm font-medium text-primary hover:text-primary-container shrink-0">
+          Read RCI credential guide →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {DIRECTORIES_AND_HOSPITALS.slice(0, 9).map((item) => (
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-surface-container-lowest rounded-2xl p-5 flex items-start gap-3.5 no-underline hover:bg-surface-variant transition-colors"
+            style="box-shadow: var(--shadow-ambient)"
+          >
+            <EntityLogo name={item.title} url={item.url} />
+            <div class="min-w-0 flex-1 space-y-1">
+              <p class="text-sm font-semibold text-on-surface leading-snug mb-0">{item.title}</p>
+              <p class="text-xs text-on-surface-variant line-clamp-2 mb-0">{item.description}</p>
+              <p class="text-[11px] font-semibold text-primary pt-1 mb-0">{item.region || 'India'} · Visit ↗</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var allPros = [];
+      var grid = document.getElementById('pro-grid');
+      var status = document.getElementById('pro-status');
+      var fSearch = document.getElementById('pro-search');
+      var fMode = document.getElementById('pro-mode');
+      var fSpec = document.getElementById('pro-spec');
+      var fLang = document.getElementById('pro-lang');
+      var fFee = document.getElementById('pro-fee');
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function render() {
+        if (!grid || !status) return;
+        var q = (fSearch ? fSearch.value : '').trim().toLowerCase();
+        var mode = fMode ? fMode.value : '';
+        var spec = fSpec ? fSpec.value : '';
+        var lang = fLang ? fLang.value : '';
+        var fee = fFee ? fFee.value : '';
+
+        var list = allPros.filter(function (p) {
+          if (mode && p.modeOfDelivery !== mode && !(mode !== 'BOTH' && p.modeOfDelivery === 'BOTH')) return false;
+          if (spec && !(p.specializations || []).includes(spec)) return false;
+          if (lang && !(p.languages || []).some(function (l) { return l.toLowerCase() === lang.toLowerCase(); })) return false;
+          if (fee) {
+            var amt = p.sessionFee && typeof p.sessionFee.amount === 'number' ? p.sessionFee.amount : null;
+            var notes = (p.sessionFee && p.sessionFee.notes ? p.sessionFee.notes : '').toLowerCase();
+            if (fee === 'low' && !( (amt !== null && amt <= 1000) || notes.includes('sliding') || notes.includes('pro bono') )) return false;
+            if (fee === 'mid' && !(amt !== null && amt > 1000 && amt <= 2000)) return false;
+            if (fee === 'high' && !(amt !== null && amt > 2000)) return false;
+          }
+          if (q) {
+            var blob = [p.name, p.about, p.designation, p.location && p.location.city, p.location && p.location.state, (p.specializations || []).join(' '), (p.languages || []).join(' ')].join(' ').toLowerCase();
+            if (blob.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (allPros.length === 0) {
+          status.textContent = 'Community listings are currently onboarding.';
+          grid.innerHTML =
+            '<div class="md:col-span-2 lg:col-span-3 bg-surface-container-lowest rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="box-shadow: var(--shadow-ambient)">' +
+              '<div class="space-y-1 max-w-2xl">' +
+                '<h2 class="text-lg font-semibold text-on-surface">Be among the first listed trauma-informed practitioners</h2>' +
+                '<p class="text-sm text-on-surface-variant mb-0">Are you a therapist, clinical psychologist, psychiatrist, or collective working with trauma in India? Listing is 100% free and opt-in.</p>' +
+              '</div>' +
+              '<a href="/mental-health-professionals/submit" class="btn btn-primary !py-2.5 !px-5 !text-sm shrink-0">List your practice (Free) →</a>' +
+            '</div>';
+          return;
+        }
+
+        status.textContent = 'Showing ' + list.length + ' of ' + allPros.length + ' listed professional' + (allPros.length === 1 ? '' : 's');
+        if (list.length === 0) {
+          grid.innerHTML = '<div class="md:col-span-2 lg:col-span-3 rounded-2xl bg-surface-container-low p-8 text-center text-sm text-on-surface-variant">No practitioners matched those filters. Try widening your search.</div>';
+          return;
+        }
+
+        grid.innerHTML = list.map(function (p) {
+          var loc = [p.location && p.location.city, p.location && p.location.state].filter(Boolean).join(', ') || 'Online / All India';
+          var feeText = p.sessionFee && typeof p.sessionFee.amount === 'number'
+            ? (p.sessionFee.amount === 0 ? 'Pro bono / Free' : '₹' + p.sessionFee.amount + '/session')
+            : (p.sessionFee && p.sessionFee.notes ? p.sessionFee.notes : 'Contact for fees');
+          var badge = p.verified
+            ? '<span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">Verified Credentials</span>'
+            : '<span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant">Self-Reported</span>';
+          var specs = (p.specializations || []).slice(0, 4).map(function (s) {
+            return '<span class="text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant">' + esc(s.replace(/_/g, ' ')) + '</span>';
+          }).join('');
+          return '<a href="/mental-health-professionals/' + encodeURIComponent(p.slug) + '" class="bg-surface-container-lowest rounded-2xl p-5 flex flex-col gap-3 no-underline hover:bg-surface-variant transition-colors" style="box-shadow: var(--shadow-ambient)">' +
+            '<div class="flex items-center justify-between gap-2">' + badge + '<span class="text-xs text-on-surface-variant">' + esc(p.modeOfDelivery || 'ONLINE') + '</span></div>' +
+            '<div><h2 class="text-lg font-semibold text-on-surface">' + esc(p.name) + '</h2>' +
+            (p.qualification && p.qualification.degree ? '<p class="text-xs text-primary font-medium mt-0.5 mb-0">' + esc(p.qualification.degree) + '</p>' : '') +
+            '</div>' +
+            '<p class="text-xs text-on-surface-variant mb-0">' + esc(loc) + ' · ' + esc(feeText) + '</p>' +
+            '<p class="text-sm text-on-surface-variant line-clamp-3 flex-1 mb-0">' + esc(p.about || '') + '</p>' +
+            '<div class="flex flex-wrap gap-1.5">' + specs + '</div>' +
+            '<span class="text-xs font-semibold text-primary pt-1">View full profile &amp; contact →</span></a>';
+        }).join('');
+      }
+
+      [fSearch, fMode, fSpec, fLang, fFee].forEach(function (el) {
+        if (el) el.addEventListener(el === fSearch ? 'input' : 'change', render);
+      });
+
+      fetch('/api/cms/content')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          allPros = data && Array.isArray(data.professionals) ? data.professionals : [];
+          render();
+        })
+        .catch(function () {
+          allPros = [];
+          render();
+        });
+    })();
+  </script>
+</BaseLayout>

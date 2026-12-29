@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VisualDiagrams from '../components/VisualDiagrams.astro';
+
+const roadmapSteps = [
+  {
+    step: 1,
+    title: 'Read this page',
+    description: "Start by reading through this introduction. It's designed to be short, gentle, and non-clinical.",
+    href: null,
+  },
+  {
+    step: 2,
+    title: 'Learn about CPTSD',
+    description: 'Explore our visual guides and educational articles about complex trauma, emotional neglect, and how they show up in Indian contexts.',
+    href: '/learn',
+    cta: 'Go to Learn →',
+  },
+  {
+    step: 3,
+    title: 'Browse daily-life topics',
+    description: 'See how CPTSD traits show up in everyday life: work, relationships, the body, and emotions.',
+    href: '/live',
+    cta: 'Go to Live →',
+  },
+  {
+    step: 4,
+    title: 'Explore resources',
+    description: 'Find helplines, therapy directories, books, and communities curated for the Indian context.',
+    href: '/resources',
+    cta: 'Go to Resources →',
+  },
+  {
+    step: 5,
+    title: 'If you feel unsafe',
+    description: 'If you are in crisis or feeling overwhelmed, please reach out to a mental health helpline.',
+    href: '/find-help#helplines',
+    cta: 'See helplines →',
+    highlight: true,
+  },
+];
+---
+
+<BaseLayout
+  title="Start Here - Understanding Complex PTSD in India"
+  description="Gentle, step-by-step introduction to Complex PTSD (CPTSD), emotional neglect, and the full 5-stage visual healing journey in an Indian context."
+  canonicalPath="/start-here"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-4xl font-bold text-on-surface mb-4">Start Here</h1>
+    <p class="text-xl text-on-surface-variant mb-10 leading-relaxed">
+      Not sure where to begin? This page is your guided entry point into understanding CPTSD and
+      finding support.
+    </p>
+
+    <section class="mb-14 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <h2 class="text-2xl font-bold text-on-surface">The Complex PTSD journey at a glance</h2>
+        <a href="/learn/guides/the-cptsd-journey" class="text-sm font-medium text-primary hover:text-primary-container">
+          Read the full visual guide →
+        </a>
+      </div>
+      <VisualDiagrams id="cptsd-journey" />
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl font-bold text-on-surface mb-8">Your path through this site</h2>
+      <div class="relative">
+        <div class="absolute left-6 top-8 bottom-8 w-0.5 bg-surface-container-high hidden sm:block" aria-hidden="true"></div>
+        <ol class="space-y-6">
+          {roadmapSteps.map((s) => (
+            <li class="relative sm:pl-16">
+              <div
+                class="hidden sm:flex absolute left-0 top-0 w-12 h-12 rounded-full items-center justify-center text-white font-bold text-lg shrink-0"
+                style="background: linear-gradient(135deg, var(--color-primary), var(--color-primary-container))"
+                aria-hidden="true"
+              >
+                {s.step}
+              </div>
+              <div
+                class={`rounded-xl p-6 ${s.highlight ? 'bg-surface-container-high' : 'bg-surface-container-lowest'}`}
+                style="box-shadow: var(--shadow-ambient)"
+              >
+                <div class="flex items-center gap-3 mb-2 sm:hidden">
+                  <span
+                    class="flex w-8 h-8 rounded-full items-center justify-center text-white font-bold text-sm shrink-0"
+                    style="background: linear-gradient(135deg, var(--color-primary), var(--color-primary-container))"
+                  >
+                    {s.step}
+                  </span>
+                  <h3 class="text-lg font-semibold text-on-surface">{s.title}</h3>
+                </div>
+                <h3 class="hidden sm:block text-lg font-semibold text-on-surface mb-2">{s.title}</h3>
+                <p class="text-on-surface-variant leading-relaxed mb-0">{s.description}</p>
+                {s.href && (
+                  <a href={s.href} class="inline-block mt-3 text-primary font-medium text-sm hover:text-primary-container">
+                    {s.cta}
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <div class="space-y-12">
+      <section>
+        <h2 class="text-3xl font-bold text-on-surface mb-4">You're not "too weak" or "too dramatic"</h2>
+        <p class="text-on-surface text-lg leading-relaxed mb-4">
+          Many people in India grow up hearing "everyone has problems" or "forget it and move on."
+          If you lived with long-term emotional neglect, criticism, fear, or chaos, your nervous
+          system can adapt in ways that show up later as:
+        </p>
+        <ul class="list-disc pl-6 space-y-2 text-on-surface text-lg mb-4">
+          <li>feeling constantly on edge,</li>
+          <li>shutting down or going numb,</li>
+          <li>intense shame and self-blame,</li>
+          <li>relationship patterns that feel stuck or chaotic.</li>
+        </ul>
+        <p class="text-on-surface-variant italic">
+          This is an explanation, not a diagnosis. Only a trained professional can give a formal diagnosis.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-3xl font-bold text-on-surface mb-4">PTSD vs Complex PTSD (CPTSD)</h2>
+        <p class="text-on-surface text-lg leading-relaxed mb-4">
+          <strong>PTSD</strong> often follows a <strong>single or few traumatic events</strong>
+          (accident, assault, disaster).
+        </p>
+        <p class="text-on-surface text-lg leading-relaxed mb-4">
+          <strong>CPTSD</strong> is more often linked to <strong>long-term, repeated trauma</strong>,
+          especially starting in childhood (such as chronic abuse, emotional neglect, domestic
+          violence, or sustained relational unsafety).
+        </p>
+        <div class="bg-surface-container-high border-l-4 border-primary-container p-4 rounded-xl">
+          <p class="text-on-surface mb-0">
+            <strong>Always emphasise:</strong> only a trained professional can give a formal
+            diagnosis; reading about CPTSD is about understanding patterns, not labelling yourself.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-3xl font-bold text-on-surface mb-4">Where to go next</h2>
+        <div class="space-y-3">
+          <a href="/learn" class="flex items-center justify-between bg-surface-container-lowest rounded-xl px-6 py-4 no-underline hover:bg-surface-variant transition-colors" style="box-shadow: var(--shadow-ambient)">
+            <div>
+              <p class="font-semibold text-on-surface mb-0">Explore visual CPTSD guides</p>
+              <p class="text-sm text-on-surface-variant mt-0.5 mb-0">WHO ICD-11, emotional flashbacks, 3-phase recovery &amp; 4Fs</p>
+            </div>
+            <span class="text-primary text-xl ml-4 shrink-0">→</span>
+          </a>
+          <a href="/grounding" class="flex items-center justify-between bg-surface-container-lowest rounded-xl px-6 py-4 no-underline hover:bg-surface-variant transition-colors" style="box-shadow: var(--shadow-ambient)">
+            <div>
+              <p class="font-semibold text-on-surface mb-0">Try the 2-minute Grounding Tool</p>
+              <p class="text-sm text-on-surface-variant mt-0.5 mb-0">Flashback steps, 5-4-3-2-1 check &amp; 4-4-6 calming breath</p>
+            </div>
+            <span class="text-primary text-xl ml-4 shrink-0">→</span>
+          </a>
+          <a href="/find-help#helplines" class="flex items-center justify-between bg-surface-container-high rounded-xl px-6 py-4 no-underline hover:bg-surface-variant transition-colors">
+            <div>
+              <p class="font-semibold text-on-surface mb-0">If you feel overwhelmed or unsafe</p>
+              <p class="text-sm text-on-surface-variant mt-0.5 mb-0">Indian mental health helplines and crisis options</p>
+            </div>
+            <span class="text-primary text-xl ml-4 shrink-0">→</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

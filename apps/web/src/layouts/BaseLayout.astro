@@ -1,0 +1,267 @@
+---
+import '@fontsource-variable/noto-serif';
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description = 'Awareness, clinically grounded visual guides, interactive grounding tools, and verified mental health support resources for Complex PTSD (CPTSD) in India.',
+  canonicalPath,
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = title.includes('CPTSD.in') ? title : `${title} | CPTSD.in`;
+const pathname = canonicalPath || Astro.url.pathname;
+const canonicalUrl = `https://cptsd.in${pathname === '/' ? '/' : pathname.replace(/\/+$/, '')}`;
+const currentYear = new Date().getFullYear();
+
+const NAV_LINKS = [
+  { href: '/start-here', label: 'Start Here' },
+  { href: '/learn', label: 'Learn' },
+  { href: '/resources', label: 'Resources' },
+  { href: '/grounding', label: 'Grounding' },
+  { href: '/mental-health-professionals', label: 'Therapists' },
+  { href: '/stories', label: 'Stories' },
+  { href: '/about', label: 'About' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="theme-color" content="#630ed4" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="CPTSD.in" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href="/logo-final.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+
+    <!-- GA4 G-8FZ2EGNZ5E with internal & bot filtering -->
+    <script is:inline>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          if (params.get('internal') === '1') {
+            localStorage.setItem('cptsd_internal', '1');
+          } else if (params.get('internal') === '0') {
+            localStorage.removeItem('cptsd_internal');
+          }
+          var ua = navigator.userAgent || '';
+          var isBot = /bot|crawler|spider|uptimerobot|headless|lighthouse|pingdom/i.test(ua);
+          if (isBot || localStorage.getItem('cptsd_internal') === '1') return;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-8FZ2EGNZ5E';
+          document.head.appendChild(s);
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', 'G-8FZ2EGNZ5E', { anonymize_ip: true });
+        } catch (e) {}
+      })();
+      window.trackCptsdEvent = function (name, params) {
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', name, params || {});
+          }
+        } catch (e) {}
+      };
+    </script>
+  </head>
+  <body class="bg-surface text-on-surface min-h-screen flex flex-col">
+    <!-- Crisis Banner -->
+    <div class="bg-surface-container-high text-on-surface text-center px-4 py-2 text-xs sm:text-sm">
+      <strong>In crisis or feeling unsafe right now?</strong> This website cannot support emergencies.{' '}
+      <a href="/find-help#helplines" class="text-primary font-semibold hover:text-primary-container underline underline-offset-2">
+        See Indian mental health helplines and emergency options on our Find Help page
+      </a>
+    </div>
+
+    <!-- Header -->
+    <header class="glass sticky top-0 z-50 border-b border-outline-variant/20">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <a href="/" class="flex items-center gap-2 text-xl font-semibold text-on-surface hover:text-primary">
+            <img src="/logo-final.svg" alt="CPTSD.in" width="36" height="36" class="h-9 w-9" />
+            <span class="font-serif">CPTSD.in</span>
+          </a>
+
+          <div class="hidden lg:flex items-center space-x-6 text-sm">
+            {NAV_LINKS.map((item) => (
+              <a
+                href={item.href}
+                class={`font-medium transition-colors ${
+                  pathname.startsWith(item.href)
+                    ? 'text-primary'
+                    : 'text-on-surface-variant hover:text-primary'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+            <a href="/find-help" class="btn btn-primary !py-2 !px-4 !text-sm">
+              Find Help
+            </a>
+          </div>
+
+          <div class="lg:hidden flex items-center gap-2">
+            <a href="/find-help" class="btn btn-primary !py-1.5 !px-3.5 !text-xs">
+              Find Help
+            </a>
+            <button
+              id="mobile-menu-btn"
+              type="button"
+              aria-label="Toggle menu"
+              aria-expanded="false"
+              class="text-on-surface-variant hover:text-primary p-2 cursor-pointer"
+            >
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-surface-container-low rounded-b-xl pb-3 mb-2">
+          <div class="px-2 pt-2 space-y-1">
+            <a href="/" class="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg">Home</a>
+            {NAV_LINKS.map((item) => (
+              <a href={item.href} class="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg">
+                {item.label}
+              </a>
+            ))}
+            <a href="/find-help" class="block px-3 py-2 text-base font-semibold text-primary hover:bg-surface-variant rounded-lg">Find Help &amp; Helplines</a>
+            <a href="/blog" class="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg">Blog</a>
+            <a href="/mental-health-professionals/submit" class="block px-3 py-2 text-base font-medium text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded-lg">List Your Practice (Free)</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-low mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <a href="/" class="flex items-center gap-2 mb-4">
+              <img src="/logo-final.svg" alt="CPTSD.in" width="36" height="36" class="h-9 w-9" />
+              <h3 class="font-semibold text-on-surface text-lg">CPTSD.in</h3>
+            </a>
+            <p class="text-sm text-on-surface-variant">
+              An independent, non-commercial awareness and community resource project about Complex
+              PTSD in the Indian context. Not a registered legal entity, clinic, or emergency
+              service.
+            </p>
+            <p class="text-xs text-on-surface-variant mt-3 space-y-1 mb-0">
+              <span class="block">
+                General: <a href="mailto:hello@cptsd.in" class="text-primary hover:text-primary-container font-medium">hello@cptsd.in</a>
+              </span>
+              <span class="block">
+                Directory: <a href="mailto:directory@cptsd.in" class="text-primary hover:text-primary-container font-medium">directory@cptsd.in</a>
+              </span>
+            </p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-on-surface mb-4">Quick Links</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="/find-help#helplines" class="text-on-surface-variant hover:text-primary">Indian Helplines</a></li>
+              <li><a href="/grounding" class="text-on-surface-variant hover:text-primary">Grounding &amp; Flashback Tool</a></li>
+              <li><a href="/learn" class="text-on-surface-variant hover:text-primary">Visual CPTSD Guides</a></li>
+              <li><a href="/mental-health-professionals" class="text-on-surface-variant hover:text-primary">Professionals Directory</a></li>
+              <li><a href="/mental-health-professionals/submit" class="text-on-surface-variant hover:text-primary">List Your Practice (Free)</a></li>
+              <li><a href="/resources" class="text-on-surface-variant hover:text-primary">Resources Library</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold text-on-surface mb-4">Community &amp; Info</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="/community" class="text-on-surface-variant hover:text-primary">Community</a></li>
+              <li><a href="/blog" class="text-on-surface-variant hover:text-primary">Blog</a></li>
+              <li><a href="/about" class="text-on-surface-variant hover:text-primary">About</a></li>
+              <li><a href="/privacy" class="text-on-surface-variant hover:text-primary">Privacy Policy</a></li>
+              <li><a href="/terms" class="text-on-surface-variant hover:text-primary">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6">
+          <div class="bg-surface-container-high rounded-xl p-4 mb-4">
+            <p class="text-sm text-on-surface leading-relaxed mb-0">
+              <strong>CPTSD.in is an independent, non-commercial community public resource</strong>
+              and is not a registered legal entity, clinic, or referral agency. We share
+              educational information and public directories about complex trauma, emotional
+              neglect, and mental health with no legal, clinical, or fiduciary obligation. We do
+              not provide diagnosis, therapy, or emergency services. If you are in crisis, feeling
+              unsafe, or thinking about harming yourself, please call <strong>Tele-MANAS (14416)</strong>,
+              dial <strong>112</strong>, or go to the nearest hospital emergency department.
+            </p>
+          </div>
+          <p class="text-center text-xs text-on-surface-variant mb-0">
+            © {currentYear} CPTSD.in. Community public awareness resource.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('mobile-menu-btn');
+        var menu = document.getElementById('mobile-menu');
+        if (btn && menu) {
+          btn.addEventListener('click', function () {
+            var open = !menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', open);
+            btn.setAttribute('aria-expanded', String(!open));
+          });
+        }
+        // Instant hover/touch prefetch for internal links
+        var prefetched = new Set();
+        function warm(href) {
+          if (!href || prefetched.has(href) || href.indexOf('/api/') === 0) return;
+          if (navigator.connection && navigator.connection.saveData) return;
+          prefetched.add(href);
+          var l = document.createElement('link');
+          l.rel = 'prefetch';
+          l.href = href;
+          document.head.appendChild(l);
+        }
+        document.addEventListener('pointerover', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[href^="/"]') : null;
+          if (a) warm(a.getAttribute('href').split('#')[0]);
+        }, { passive: true });
+      })();
+    </script>
+  </body>
+</html>
