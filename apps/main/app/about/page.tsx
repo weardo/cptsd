@@ -89,16 +89,42 @@ export default function AboutPage() {
         </section>
 
         <section className="mb-12">
-          <h2 className="text-3xl font-bold text-on-surface mb-4">Contact & Support</h2>
+          <h2 className="text-3xl font-bold text-on-surface mb-4">Contact &amp; Support</h2>
           <p className="text-on-surface text-lg leading-relaxed mb-4">
-            For questions, feedback, or to report issues with the site, please use the contact
-            methods available through our community channels.
+            CPTSD.in is an independent, non-commercial community resource (not a registered legal
+            entity). You can reach us at the dedicated public addresses below:
           </p>
+          <ul className="list-disc pl-6 space-y-2 text-on-surface text-base mb-6">
+            <li>
+              <strong>General inquiries &amp; feedback:</strong>{' '}
+              <a href="mailto:hello@cptsd.in" className="text-primary hover:text-primary-container font-medium">
+                hello@cptsd.in
+              </a>
+            </li>
+            <li>
+              <strong>Therapist &amp; collective listings (onboarding, updates, or removal):</strong>{' '}
+              <a href="mailto:directory@cptsd.in" className="text-primary hover:text-primary-container font-medium">
+                directory@cptsd.in
+              </a>
+            </li>
+            <li>
+              <strong>Site &amp; community support:</strong>{' '}
+              <a href="mailto:support@cptsd.in" className="text-primary hover:text-primary-container font-medium">
+                support@cptsd.in
+              </a>
+            </li>
+            <li>
+              <strong>Privacy &amp; content removal requests:</strong>{' '}
+              <a href="mailto:privacy@cptsd.in" className="text-primary hover:text-primary-container font-medium">
+                privacy@cptsd.in
+              </a>
+            </li>
+          </ul>
           <p className="text-on-surface text-lg leading-relaxed mb-4">
-            <strong>Important:</strong> Email or contact forms (if any) are not monitored for
+            <strong>Important:</strong> Email addresses and contact forms are not monitored for
             emergencies. For immediate support or crisis resources, please visit our{' '}
-            <Link href="/support#helplines">
-              support page
+            <Link href="/find-help#helplines">
+              Find Help helplines page
             </Link>
             .
           </p>

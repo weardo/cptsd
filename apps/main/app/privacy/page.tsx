@@ -8,8 +8,13 @@ export default function PrivacyPage() {
       <div className="prose prose-lg max-w-none">
         <div className="bg-surface-container-high border-l-4 border-primary-container p-6 mb-8 rounded-xl">
           <p className="text-on-surface text-sm leading-relaxed">
-            <strong>Legal Notice:</strong> This is a simple, non-legal-advice template. This privacy
-            policy should be reviewed by a qualified lawyer before launch.
+            <strong>Community Resource Notice:</strong> CPTSD.in is an independent, non-commercial
+            public awareness project and is not a registered legal entity, clinic, or healthcare
+            provider. We collect minimal data and honor edit or deletion requests promptly via{' '}
+            <a href="mailto:privacy@cptsd.in" className="text-primary font-medium">
+              privacy@cptsd.in
+            </a>
+            .
           </p>
         </div>
 
@@ -128,8 +133,15 @@ export default function PrivacyPage() {
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-on-surface mb-4">Contact</h2>
           <p className="text-on-surface text-lg leading-relaxed">
-            For questions about this privacy policy, please contact us through our community
-            channels. Note that contact forms are not monitored for emergencies.
+            For privacy questions, story deletions, or directory listing edits/removals, email{' '}
+            <a href="mailto:privacy@cptsd.in" className="text-primary hover:text-primary-container font-medium">
+              privacy@cptsd.in
+            </a>{' '}
+            or{' '}
+            <a href="mailto:directory@cptsd.in" className="text-primary hover:text-primary-container font-medium">
+              directory@cptsd.in
+            </a>
+            . Please note that email is not monitored for emergencies.
           </p>
         </section>
       </div>

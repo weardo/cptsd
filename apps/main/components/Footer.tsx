@@ -22,6 +22,20 @@ export default function Footer() {
               PTSD in the Indian context. Not a registered legal entity, clinic, or emergency
               service.
             </p>
+            <p className="text-xs text-on-surface-variant mt-3 space-y-1">
+              <span className="block">
+                General:{' '}
+                <a href="mailto:hello@cptsd.in" className="text-primary hover:text-primary-container">
+                  hello@cptsd.in
+                </a>
+              </span>
+              <span className="block">
+                Directory:{' '}
+                <a href="mailto:directory@cptsd.in" className="text-primary hover:text-primary-container">
+                  directory@cptsd.in
+                </a>
+              </span>
+            </p>
           </div>
           <div>
             <h3 className="font-semibold text-on-surface mb-4">Quick Links</h3>

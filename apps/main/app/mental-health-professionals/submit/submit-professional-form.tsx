@@ -186,8 +186,11 @@ export default function SubmitProfessionalForm() {
           Professionals Directory and on our Find Help page.
         </p>
         <p className="text-sm text-on-surface-variant">
-          If you ever want to update your fees, availability, or remove your listing, just reach
-          out via the contact details on our About page.
+          If you ever want to update your fees, availability, or remove your listing, email{' '}
+          <a href="mailto:directory@cptsd.in" className="text-primary font-medium">
+            directory@cptsd.in
+          </a>{' '}
+          at any time.
         </p>
         <div className="pt-2 flex flex-wrap gap-3">
           <Link
