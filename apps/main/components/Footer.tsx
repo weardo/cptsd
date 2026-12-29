@@ -18,8 +18,9 @@ export default function Footer() {
               <h3 className="font-semibold text-on-surface">CPTSD.in</h3>
             </Link>
             <p className="text-sm text-on-surface-variant">
-              An awareness and education project about Complex PTSD in the Indian context.
-              This is not a medical or emergency service.
+              An independent, non-commercial awareness and community resource project about Complex
+              PTSD in the Indian context. Not a registered legal entity, clinic, or emergency
+              service.
             </p>
           </div>
           <div>
@@ -27,7 +28,27 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/find-help#helplines" className="text-on-surface-variant hover:text-primary">
-                  Helplines
+                  Indian Helplines
+                </Link>
+              </li>
+              <li>
+                <Link href="/grounding" className="text-on-surface-variant hover:text-primary">
+                  Grounding &amp; Flashback Tool
+                </Link>
+              </li>
+              <li>
+                <Link href="/mental-health-professionals" className="text-on-surface-variant hover:text-primary">
+                  Professionals Directory
+                </Link>
+              </li>
+              <li>
+                <Link href="/mental-health-professionals/submit" className="text-on-surface-variant hover:text-primary">
+                  List Your Practice (Free)
+                </Link>
+              </li>
+              <li>
+                <Link href="/resources" className="text-on-surface-variant hover:text-primary">
+                  Resources Library
                 </Link>
               </li>
               <li>
@@ -35,16 +56,16 @@ export default function Footer() {
                   About
                 </Link>
               </li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-semibold text-on-surface mb-4">Legal &amp; Community</h3>
+            <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/community" className="text-on-surface-variant hover:text-primary">
                   Community
                 </Link>
               </li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-semibold text-on-surface mb-4">Legal</h3>
-            <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/privacy" className="text-on-surface-variant hover:text-primary">
                   Privacy Policy
@@ -61,19 +82,21 @@ export default function Footer() {
         <div className="mt-8 pt-8">
           <div className="bg-surface-container-high rounded-xl p-4 mb-4">
             <p className="text-sm text-on-surface leading-relaxed">
-              <strong>CPTSD.in is an awareness and peer-support project.</strong> We share educational
-              information about complex trauma, emotional neglect and mental health. We do not provide
-              diagnosis, therapy, or emergency services. If you are in crisis, feeling unsafe, or
-              thinking about harming yourself, please contact a trusted person, call a mental health
-              helpline, or go to the nearest hospital emergency department.
+              <strong>CPTSD.in is an independent, non-commercial community public resource</strong>{' '}
+              and is not a registered legal entity, clinic, or referral agency. We share
+              educational information and public directories about complex trauma, emotional
+              neglect, and mental health with no legal, clinical, or fiduciary obligation. We do
+              not provide diagnosis, therapy, or emergency services. If you are in crisis, feeling
+              unsafe, or thinking about harming yourself, please contact a trusted person, call a
+              mental health helpline (Tele-MANAS: 14416), or go to the nearest hospital emergency
+              department.
             </p>
           </div>
           <div className="text-center text-sm text-on-surface-variant">
-            <p>© {new Date().getFullYear()} CPTSD.in. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} CPTSD.in. Community public awareness resource.</p>
           </div>
         </div>
       </div>
     </footer>
   );
 }
-

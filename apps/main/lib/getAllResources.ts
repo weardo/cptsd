@@ -1,5 +1,6 @@
 import connectDB from './mongodb';
 import { Resource } from '@cptsd/db';
+import { mergeWithCuratedResources } from './curatedResources';
 
 export type ResourceType =
 	| 'HELPLINE'
@@ -30,7 +31,7 @@ export async function getAllResources(): Promise<ResourceDoc[]> {
 		const docs = await Resource.find({ status: 'ACTIVE' })
 			.sort({ type: 1, title: 1 })
 			.lean();
-		return docs.map((d: any) => ({
+		const dbItems: ResourceDoc[] = docs.map((d: any) => ({
 			_id: d._id.toString(),
 			type: d.type,
 			title: d.title,
@@ -44,17 +45,18 @@ export async function getAllResources(): Promise<ResourceDoc[]> {
 			createdAt: d.createdAt?.toISOString?.() ?? '',
 			updatedAt: d.updatedAt?.toISOString?.() ?? '',
 		}));
+		return mergeWithCuratedResources(dbItems);
 	} catch (error) {
 		if (
 			error instanceof Error &&
 			(error.message.includes('MONGODB_URI is not set') ||
 				error.message.includes('buffering timed out'))
 		) {
-			console.warn('⚠️  MongoDB not available. Returning empty resources list.');
-			return [];
+			console.warn('⚠️  MongoDB not available. Returning curated resources list.');
+			return mergeWithCuratedResources([]);
 		}
 		console.error('Error fetching resources:', error);
-		return [];
+		return mergeWithCuratedResources([]);
 	}
 }
 

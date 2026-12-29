@@ -1,3 +1,7 @@
+'use client';
+
+import { trackResourceClick } from '@/lib/analytics';
+
 export interface ResourceItem {
   id: string;
   title: string;
@@ -59,6 +63,14 @@ export default function CrisisSection({ featuredHelplines, otherHelplines }: Cri
                 {resource.phone && (
                   <a
                     href={`tel:${resource.phone.replace(/\s+/g, '').replace(/\//g, ',')}`}
+                    onClick={() =>
+                      trackResourceClick(
+                        resource.id,
+                        'HELPLINE_CALL',
+                        resource.title,
+                        resource.phone || undefined
+                      )
+                    }
                     className="text-2xl font-bold text-primary hover:text-primary-container font-mono"
                   >
                     {resource.phone}
@@ -69,6 +81,14 @@ export default function CrisisSection({ featuredHelplines, otherHelplines }: Cri
                     href={resource.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackResourceClick(
+                        resource.id,
+                        'HELPLINE_WEB',
+                        resource.title,
+                        resource.url || undefined
+                      )
+                    }
                     className="text-primary hover:text-primary-container font-medium"
                   >
                     Visit website →

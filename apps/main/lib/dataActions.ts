@@ -1,6 +1,8 @@
 import connectDB from './mongodb';
 import { Article, ArticleStatus as BlogStatus, Story, StoryStatus, Resource, ResourceType } from '@cptsd/db';
 import mongoose from 'mongoose';
+import { mergeWithCuratedResources } from './curatedResources';
+import type { ResourceDoc, ResourceType as ResourceTypeLiteral } from './getAllResources';
 
 // Blog/Article helpers
 export async function getBlogBySlug(slug: string) {
@@ -248,6 +250,29 @@ export async function getResourcesByType(type: ResourceType) {
   }
 }
 
+function groupResourcesForDisplay(items: ResourceDoc[]): Record<string, any[]> {
+  const grouped: Record<string, any[]> = {};
+  items.forEach((resource) => {
+    const type = resource.type;
+    if (!grouped[type]) {
+      grouped[type] = [];
+    }
+    grouped[type].push({
+      id: resource._id,
+      title: resource.title,
+      description: resource.description,
+      url: resource.url || null,
+      phone: resource.phone || null,
+      region: resource.region || null,
+      languages: resource.languages || [],
+      tags: resource.tags || [],
+      isFeatured: Boolean(resource.isFeatured),
+      featured: Boolean(resource.isFeatured),
+    });
+  });
+  return grouped;
+}
+
 export async function getAllResources() {
   try {
     await connectDB();
@@ -258,36 +283,30 @@ export async function getAllResources() {
       .sort({ type: 1, featured: -1, createdAt: -1 })
       .lean();
 
-    const grouped: Record<string, any[]> = {};
+    const dbItems: ResourceDoc[] = resources.map((resource: any) => ({
+      _id: resource._id.toString(),
+      type: resource.type as ResourceTypeLiteral,
+      title: resource.title,
+      description: resource.description,
+      url: resource.url || undefined,
+      phone: resource.phone || undefined,
+      region: resource.region || undefined,
+      languages: resource.languages || [],
+      tags: resource.tags || [],
+      isFeatured: Boolean(resource.isFeatured || resource.featured),
+      createdAt: resource.createdAt?.toISOString?.() ?? '',
+      updatedAt: resource.updatedAt?.toISOString?.() ?? '',
+    }));
 
-    resources.forEach((resource) => {
-      const type = resource.type;
-      if (!grouped[type]) {
-        grouped[type] = [];
-      }
-      grouped[type].push({
-        id: resource._id.toString(),
-        title: resource.title,
-        description: resource.description,
-        url: resource.url || null,
-        phone: resource.phone || null,
-        region: resource.region || null,
-        languages: resource.languages || [],
-        tags: resource.tags || [],
-        isFeatured: resource.isFeatured || resource.featured || false,
-        featured: resource.featured || resource.isFeatured || false,
-      });
-    });
-
-    return grouped;
+    return groupResourcesForDisplay(mergeWithCuratedResources(dbItems));
   } catch (error) {
     // Handle missing MONGODB_URI gracefully during build
     if (error instanceof Error && (error.message.includes('MONGODB_URI is not set') || error.message.includes('buffering timed out'))) {
-      console.warn('⚠️  MongoDB not configured or connection timeout. Returning empty resources.');
-      return {};
+      console.warn('⚠️  MongoDB not configured or connection timeout. Returning curated resources.');
+      return groupResourcesForDisplay(mergeWithCuratedResources([]));
     }
     console.error('Error fetching all resources:', error);
-    return {};
+    return groupResourcesForDisplay(mergeWithCuratedResources([]));
   }
 }
 

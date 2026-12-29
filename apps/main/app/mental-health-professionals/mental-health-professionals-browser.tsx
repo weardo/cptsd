@@ -199,11 +199,30 @@ export default function MentalHealthProfessionalsBrowser({
 			</div>
 
 			{noData && (
-				<div className="bg-surface-container-low rounded-xl p-6">
-					<p className="text-on-surface">
-						We are still building this directory. In the meantime, you can search for mental health
-						professionals online, and always verify that the source is reputable and current.
+				<div className="bg-surface-container-low rounded-xl p-6 sm:p-8 space-y-4">
+					<h3 className="text-xl font-semibold text-on-surface">
+						Onboarding our first cohort of trauma-informed professionals
+					</h3>
+					<p className="text-on-surface-variant leading-relaxed max-w-2xl">
+						We only publish practitioners who opt in voluntarily so contact details and
+						trauma modalities stay accurate and consent-backed. While individual profiles
+						are being reviewed, you can explore verified Indian therapy directories,
+						sliding-scale collectives, and public hospitals on our Find Help page.
 					</p>
+					<div className="flex flex-wrap gap-3 pt-1">
+						<Link
+							href="/find-help#directories"
+							className="inline-block bg-gradient-to-r from-primary to-primary-container text-white rounded-lg px-6 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity no-underline"
+						>
+							Explore Verified Indian Directories &amp; Collectives →
+						</Link>
+						<Link
+							href="/mental-health-professionals/submit"
+							className="inline-block bg-surface-container-lowest text-on-surface rounded-lg px-6 py-2.5 text-sm font-medium hover:bg-surface-variant transition-colors no-underline"
+						>
+							Are you a therapist? List your practice for free
+						</Link>
+					</div>
 				</div>
 			)}
 			{noMatches && (
